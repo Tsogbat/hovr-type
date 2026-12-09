@@ -19,9 +19,9 @@ UNITS = 1024
 CELL = UNITS // GRID
 
 DIRECTIONS = {
-    "arcade": ("Arcade Scoreboard", 3, 3, 3),
-    "handheld": ("Handheld LCD", 2, 3, 2),
-    "manual": ("Cartridge Manual", 2, 3, 3),
+    "togloom": ("Togloom", 3, 3, 3),
+    "ayan": ("Ayan", 2, 3, 2),
+    "khev": ("Khev", 2, 3, 3),
     "toos": ("Toos", 2, 3, 3),
 }
 
@@ -36,7 +36,7 @@ WEIGHTS = {
 ALIASES = dict(zip("АВЕМОРСТХаеорсху", "ABEMOPCTXaeopcxy", strict=True))
 
 PATCHES = {
-    "arcade": {
+    "togloom": {
         "A": "..###../.##.##./##...##/##...##/#######/##...##/##...##",
         "P": "#####./##..##/##..##/#####./##..../##..../##....",
         "R": "#####./##..##/##..##/#####./##.##./##..##/##..##",
@@ -45,7 +45,7 @@ PATCHES = {
         "0": ".###./##.##/##.##/#####/##.##/##.##/.###.",
         "1": ".##./###./.##./.##./.##./.##./####",
     },
-    "handheld": {
+    "ayan": {
         "A": ".###./#...#/#...#/#####/#...#/#...#/#...#",
         "P": "####./#...#/#...#/####./#..../#..../#....",
         "R": "####./#...#/#...#/####./#.#../#..#./#...#",
@@ -64,7 +64,7 @@ PATCHES = {
         "ө": "...../...../.###./#...#/#####/#...#/.###.",
         "Ш": "#.#.#/#.#.#/#.#.#/#.#.#/#.#.#/#.#.#/#####",
     },
-    "manual": {
+    "khev": {
         "A": "..###../..###../.##.##./.##.##./##...##/#######/##...##",
         "P": "#####../##..##./##...##/##..##./#####../##...../##.....",
         "R": "#####../##..##./##...##/##..##./#####../##.##../##..##.",
@@ -184,11 +184,11 @@ def horizontal_cells(pattern, char, direction, bold):
         x_min = min(x for x, _ in cells)
         ink_width = max(x for x, _ in cells) - x_min + 1
         left_bearing = 1 if char in "TVWXY" else 2
-        right_bearing = 2 if direction == "handheld" or char in "TVWXY" else 3
+        right_bearing = 2 if direction == "ayan" or char in "TVWXY" else 3
         cells = {(x + left_bearing - x_min, y) for x, y in cells}
         advance = left_bearing + ink_width + right_bearing
     elif char in "0123456789":
-        slots = {"manual": 7, "toos": 10}.get(direction, 5)
+        slots = {"khev": 7, "toos": 10}.get(direction, 5)
         advance = slots * x_step + spacing + int(bold)
         ink_width = max(x for x, _ in cells) - min(x for x, _ in cells) + 1
         shift = (advance - ink_width) // 2 - 1
@@ -212,9 +212,9 @@ def mongolian_cells(form, direction, bold):
     drawings = TOOS_FORMS if direction == "toos" and form in TOOS_FORMS else FORMS
     width, strokes = drawings[form]
     along, across, stroke = {
-        "arcade": (1.05, 1.12, 3),
-        "handheld": (.85, .86, 2),
-        "manual": (1.08, 1.20, 2),
+        "togloom": (1.05, 1.12, 3),
+        "ayan": (.85, .86, 2),
+        "khev": (1.08, 1.20, 2),
         "toos": (1.0, 1.15, 2),
     }[direction]
     stroke += int(bold)
@@ -227,7 +227,7 @@ def mongolian_cells(form, direction, bold):
             for x, y in steps(a, b):
                 nib = min(stroke, 2) if is_dot else stroke
                 if form in {"ng_g.medi", "g.medi"} and y < 0:
-                    nib = min(nib, 2 if direction == "handheld" else 3)
+                    nib = min(nib, 2 if direction == "ayan" else 3)
                 if form == "g.fina" and y >= round(7 * across):
                     nib = max(2, nib - 1)
                 rectangle(cells, x, y - nib // 2, nib, nib)
@@ -345,9 +345,9 @@ def compile_font(direction, weight_class):
         features.append(f"pos u{ord(left):04X} u{ord(right):04X} -{CELL};")
     features.append("} kern;")
 
-    family = f"Hovr {direction_name} Proof"
-    slug = "Hovr" + direction_name.replace(" ", "") + "Proof-" + weight
-    revision = 0.6
+    family = f"Hovr {direction_name}"
+    slug = f"Hovr{direction_name}-{weight}"
+    revision = 0.7
     legacy_bold = weight_class == 700
     legacy_family = family if weight_class in {400, 700} else f"{family} {weight}"
     description = "Open design preview. Includes Mongolian figures, punctuation and the specimen words."
@@ -381,9 +381,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directions", nargs="*", metavar="DIRECTION")
     args = parser.parse_args()
-    unknown = set(args.directions) - DIRECTIONS.keys()
+    previous_names = {"arcade": "togloom", "handheld": "ayan", "manual": "khev"}
+    directions = [previous_names.get(name, name) for name in args.directions]
+    unknown = set(directions) - DIRECTIONS.keys()
     if unknown:
         parser.error(f"Unknown direction {', '.join(sorted(unknown))}. Choose from {', '.join(DIRECTIONS)}.")
-    for direction in args.directions or DIRECTIONS:
+    for direction in directions or DIRECTIONS:
         for weight_class in WEIGHTS:
             print(compile_font(direction, weight_class))

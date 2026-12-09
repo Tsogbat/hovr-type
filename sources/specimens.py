@@ -18,8 +18,8 @@ W, H = 720, 900
 
 class Typesetter:
     def __init__(self, direction, weight):
-        name = DIRECTIONS[direction][0].replace(" ", "")
-        self.file = PROOFS / "fonts" / f"Hovr{name}Proof-{weight}.ttf"
+        name = DIRECTIONS[direction][0]
+        self.file = PROOFS / "fonts" / f"Hovr{name}-{weight}.ttf"
         self.font = TTFont(self.file)
         self.glyphs = self.font.getGlyphSet()
         self.paths = {}
@@ -91,14 +91,14 @@ def mongolian_pair(face, x, x2, y, size, color):
     return [face.set(MONGOL, x, y, size, color, script="mong"),
             face.set(BICHIG, x2, y, size, color, script="mong")]
 
-def arcade():
-    regular, bold = (Typesetter("arcade", w) for w in ("Regular", "Bold"))
+def togloom():
+    regular, bold = (Typesetter("togloom", w) for w in ("Regular", "Bold"))
     amber, pale, signal, soft = "#ffcc75", "#ffe5b5", "#ff8156", "#c2a479"
     items = [rect(0,0,W,H,"#19130f"), *header(pale, soft, amber),
              rect(46,93,628,609,"#11100d",stroke="#805630",radius=28,thick=2),
              rect(55,102,610,591,"#15120e",stroke="#39291b",radius=22),
              screen_grid("scan",57,104,606,587,"#ffbc64",.13),
-             label("Arcade Scoreboard", 80, 153, pale, size=27, letter=-.7, weight=700, family="Arial, sans-serif"),
+             bold.set("TOGLOOM", 80, 153, 47, pale, width=300),
              line(80,171,640,171,"#845229"), line(444,198,444,654,"#845229"),
              label("MENU TITLE", 80, 216, soft), label("МОНГОЛ БИЧИГ", 467, 216, soft),
              bold.set("PRESS",79,341,128,amber,width=345),
@@ -115,17 +115,17 @@ def arcade():
              bold.set("Өө Үү",469,826,54,pale,script="cyrl",width=200),
              line(49,856,671,856,"#805630"), label("REGULAR / BOLD",49,882,soft,size=11),
              rect(658,872,12,10,signal)]
-    return picture("Arcade Scoreboard. Amber lettering in an arcade cabinet display.", items)
+    return picture("Togloom. Amber lettering in an arcade cabinet display.", items)
 
-def handheld():
-    regular, bold = (Typesetter("handheld", w) for w in ("Regular", "Bold"))
+def ayan():
+    regular, bold = (Typesetter("ayan", w) for w in ("Regular", "Bold"))
     ink, deep, rim, lid, olive = "#263523", "#202c1e", "#64735a", "#dfe1c6", "#afbb88"
     items = [rect(0,0,W,H,"#d4d9bc"), *header(deep,deep,"#435839"),
              rect(42,93,636,626,"#727f65",stroke="#4b5a48",radius=32,thick=2),
              rect(53,105,614,600,"#435140",radius=23),
              rect(65,118,590,574,olive,stroke="#202c1e",radius=16,thick=3),
              screen_grid("lcd",68,121,584,568,"#4a6040",.16,cross=True),
-             label("Handheld LCD", 92, 169, deep, size=28, letter=-.7, weight=700, family="Arial, sans-serif"),
+             regular.set("AYAN", 92, 169, 47, deep, width=280),
              line(93,187,626,187,ink,.8), line(421,209,421,646,ink,.8),
              label("MENU TITLE", 93, 225, ink), label("МОНГОЛ БИЧИГ", 451, 225, ink),
              regular.set("PRESS",91,341,140,deep,width=307),
@@ -140,14 +140,14 @@ def handheld():
              bold.set("1997 2002",60,826,61,deep,width=369), regular.set("Өө Үү",462,825,56,ink,script="cyrl",width=181),
              label("REGULAR / BOLD",48,879,ink,size=11),
              '<circle cx="638" cy="875" r="4" fill="#742f26"/>', label("LCD",671,879,ink,size=11,anchor="end")]
-    return picture("Handheld LCD. Condensed pixel type on an olive liquid-crystal display.", items)
+    return picture("Ayan. Condensed pixel type on an olive liquid-crystal display.", items)
 
-def manual():
-    regular, bold = (Typesetter("manual", w) for w in ("Regular", "Bold"))
+def khev():
+    regular, bold = (Typesetter("khev", w) for w in ("Regular", "Bold"))
     paper, ink, blue, soft = "#f2ecdc", "#1c201d", "#1d3d9a", "#58564d"
     items = [rect(0,0,W,H,paper), *header(ink,soft,"#926409"),
              line(49,87,671,87,ink), line(49,91,671,91,ink),
-             label("Cartridge Manual",49,135,ink,size=32,letter=-1.1,weight=700,family="Arial, sans-serif"),
+             bold.set("KHEV",49,135,50,ink,width=250),
              label("THREE-SCRIPT SPECIMEN",671,134,soft,anchor="end",size=11),
              line(49,154,671,154,ink),
              rect(408,174,263,522,blue),
@@ -167,7 +167,7 @@ def manual():
              regular.set("1997 2002",49,828,64,ink,width=373),
              bold.set("Өө Үү",454,824,56,blue,script="cyrl",width=221),
              line(49,855,671,855,ink), label("REGULAR / BOLD",49,882,soft,size=11)]
-    return picture("Cartridge Manual. Proportional pixel lettering on a paper and cobalt specimen.", items)
+    return picture("Khev. Proportional pixel lettering on a paper and cobalt specimen.", items)
 
 def comparison():
     paper, ink, soft, rule = "#f2efe8", "#171813", "#514f44", "#c5bdae"
@@ -176,7 +176,7 @@ def comparison():
              label("Three directions",46,122,ink,size=52,letter=-2,weight=700,family="Arial, sans-serif"),
              label("SAME TEXT / SAME SIZES / BOTH WEIGHTS",46,160,soft,size=12),
              line(46,183,1034,183,ink)]
-    for index, direction in enumerate(("arcade", "handheld", "manual")):
+    for index, direction in enumerate(("togloom", "ayan", "khev")):
         name = DIRECTIONS[direction][0]
         x = 46 + index * 338
         regular, bold = (Typesetter(direction, w) for w in ("Regular", "Bold"))
@@ -204,5 +204,5 @@ def comparison():
     return picture("Neutral paper comparison. The same typesetting in three directions and both weights.",items,1080,900)
 
 if __name__ == "__main__":
-    for key, render in (("arcade", arcade), ("handheld", handheld), ("manual", manual), ("comparison", comparison)):
+    for key, render in (("togloom", togloom), ("ayan", ayan), ("khev", khev), ("comparison", comparison)):
         (PROOFS / f"{key}.svg").write_text(render() + "\n")

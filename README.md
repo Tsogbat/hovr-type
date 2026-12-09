@@ -2,7 +2,7 @@
 
 Open-source typefaces from a Mongolian type foundry. This first collection explores 8-bit game lettering through traditional Mongolian, Mongolian Cyrillic and basic Latin.
 
-[Download all 20 fonts](https://github.com/Tsogbat/hovr-type/releases/download/v0.6.0/hovr-type-pixel-v0.6.0.zip) · [Releases](https://github.com/Tsogbat/hovr-type/releases) · [SIL Open Font License 1.1](OFL.txt)
+[Download all 20 fonts](https://github.com/Tsogbat/hovr-type/releases/download/v0.7.0/hovr-type-pixel-v0.7.0.zip) · [Releases](https://github.com/Tsogbat/hovr-type/releases) · [SIL Open Font License 1.1](OFL.txt)
 
 ![Toos specimen with Latin, Mongolian Cyrillic and vertical Mongolian lettering in Regular and Bold](proofs/toos-proof.png)
 
@@ -11,15 +11,15 @@ Open-source typefaces from a Mongolian type foundry. This first collection explo
 | Typeface | Design | Specimen |
 | --- | --- | --- |
 | Toos | Broad counters and stepped shoulders, drawn around vertical Mongolian | [PDF](proofs/toos-specimens.pdf) · [Figures and symbols](proofs/toos-symbols.png) |
-| Arcade Scoreboard | Wide capitals and heavy figures for game titles and scoreboards | [PNG](proofs/arcade.png) |
-| Handheld LCD | Condensed lettering for compact interfaces | [PNG](proofs/handheld.png) |
-| Cartridge Manual | Proportional lettering for manuals, posters and headlines | [PNG](proofs/manual.png) |
+| Togloom | Wide capitals and heavy figures for game titles and scoreboards | [PNG](proofs/togloom.png) |
+| Ayan | Condensed lettering for compact interfaces | [PNG](proofs/ayan.png) |
+| Khev | Proportional lettering for manuals, posters and headlines | [PNG](proofs/khev.png) |
 
 Each family ships five upright TTFs in Light (300), Regular (400), Medium (500), Bold (700) and Heavy (900). They share printable ASCII, the Mongolian Cyrillic alphabet, tabular Western and Mongolian digits, six Mongolian punctuation marks, and typography, currency, math, arrow and interface symbols.
 
 Traditional Mongolian letterforms and joining ligatures in this preview cover the specimen words. Full Hudum coverage and variation selectors are pending. OpenType features also include a Latin `fi` ligature and a discretionary Cyrillic `ст` ligature.
 
-Open `proofs/index.html` in a browser after cloning or unzipping the repository to compare the fonts offline. To install, unzip the download and open the TTFs in your system font installer.
+To install, unzip the download and open the TTFs in your system font installer. Look for Hovr Toos, Hovr Togloom, Hovr Ayan and Hovr Khev in the font menu.
 
 ## Build the fonts
 
