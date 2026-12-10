@@ -6,6 +6,12 @@ Open-source typefaces from a Mongolian type foundry. This first collection explo
 
 ![Toos specimen with Latin, Mongolian Cyrillic and vertical Mongolian lettering in Regular and Bold](proofs/toos-proof.png)
 
+## Terminal family
+
+[Tethera Mono](tethera-mono/README.md) is the hovr.type family for Tethera Terminal. Eight weights have matching italics, with variable desktop and web builds and a no-ligature edition. Adapted from JetBrains Mono under the SIL Open Font License. [Download the family](tethera-mono/Tethera-Mono-1.100.zip?raw=true).
+
+![Tethera Mono with a terminal text sample and its eight upright and italic weights](tethera-mono/Specimen.png)
+
 ## Pixel collection
 
 | Typeface | Design | Specimen |
