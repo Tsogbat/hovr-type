@@ -1,6 +1,4 @@
 """Art direction and neutral proof for the TOOS type study."""
-from base64 import b64encode
-
 from specimens import BICHIG, JOIN, MONGOL, PROOFS, Typesetter, header, label, line, picture, rect
 from toos_symbols import MONGOLIAN_DIGITS, MONGOLIAN_PUNCTUATION
 
@@ -8,10 +6,8 @@ TOOS = "ᠲᠣᠭᠤᠰᠤ"
 
 def cover(regular, bold):
     blue, paper, sand, copper = "#091728", "#fff3dc", "#e4cdad", "#ffbf72"
-    image = b64encode((PROOFS / "art/toos-gobi-dust.png").read_bytes()).decode("ascii")
     elements = [
         rect(0,0,720,900,blue),
-        f'<image width="720" height="900" preserveAspectRatio="xMidYMid slice" href="data:image/png;base64,{image}"/>',
         *header(paper,sand,copper),
         line(49,82,671,82,"#aa9c89",.53),
         bold.set("TOOS",46,422,159,paper,width=447),
@@ -23,7 +19,7 @@ def cover(regular, bold):
         label("32-UNIT PIXEL GRID",62,855,sand,size=11),
         label("REGULAR / BOLD",658,855,sand,size=11,anchor="end"),
     ]
-    return picture("TOOS. Stepped trilingual lettering over a Gobi landscape at blue hour.",elements)
+    return picture("TOOS. Stepped trilingual lettering on a blue-hour ground.",elements)
 
 
 def neutral(regular, bold):
