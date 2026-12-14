@@ -1,6 +1,7 @@
 """Build Hovr Novelette desktop and web fonts from the editable strokes."""
 
 import argparse
+from math import atan, degrees
 from pathlib import Path
 
 from fontTools.agl import UV2AGL
@@ -13,10 +14,10 @@ from ink import SLANT, draw, hand, pen_height, sheared, stroke, transform
 from repertoire import FRACTIONS, JOINED_J, LETTERS, MARKS, REPEATS, SYMBOLS, UNCROSSED, accent_recipes
 
 FAMILY = "Hovr Novelette"
-VERSION = "0.920"
+VERSION = "0.930"
 ROOT = Path(__file__).resolve().parents[1]
-LOW, HIGH = 49, 195
-OVERHANG = 77
+LOW, HIGH = 41, 162
+OVERHANG = 119
 FORMS = ("", "init", "med", "medhigh", "fina", "finahigh", "swsh", "swshlow", "swshhigh")
 LIGATURES = ("ffi", "ffl", "ff", "fi", "fl", "tt", "ll", "ст", "пр", "лл", "тт")
 DOUBLES = "aаoоөүуeеэnн"
@@ -48,12 +49,12 @@ def inlet(anchor, level):
     x, y, *direction = anchor
     dx, dy = direction or (24, 28)
     if level is None:
-        start_y = max(41, y - 123)
-        return stroke(f"M-22 {start_y} C13 {start_y - 9} {x - dx} {y - dy} {x + 3} {y + 4}",
+        start_y = max(41, y - 114)
+        return stroke(f"M-54 {start_y} C3 {start_y - 9} {x - dx} {y - dy} {x + 3} {y + 4}",
                       taper=True, hairline=True)
     if level == HIGH:
         return stroke(f"M-{OVERHANG + 9} {level} C-10 {level} 18 {y} {x + 5} {y}", hairline=True)
-    return stroke(f"M-{OVERHANG + 9} {level - 1} C-27 {level + 14} {x - dx} {y - dy} {x + 3} {y + 2}",
+    return stroke(f"M-{OVERHANG + 12} {level - 1} C-51 {level + 14} {x - dx} {y - dy} {x + 3} {y + 2}",
                   hairline=True)
 
 
@@ -100,13 +101,13 @@ def outlet(anchor, advance, form, char, capital, high):
 # the word while the two join levels stay fixed in the writer's coordinates.
 def movement(char, form, letter):
     if char in "eесcхxгбьъ":
-        slant, lift, height = 0.05, 2, 0.72
+        slant, lift, height = 0.05, 2, 0.59
     elif char in "mnиaаоoшдgуyп":
-        slant, lift, height = -0.035, -7, 0.78
+        slant, lift, height = -0.035, -7, 0.645
     elif char in "hklfвtнтэ":
-        slant, lift, height = -0.055, 7, 0.76
+        slant, lift, height = -0.055, 7, 0.625
     else:
-        slant, lift, height = 0.015, 1, 0.77
+        slant, lift, height = 0.015, 1, 0.64
     if form in ("", "init", "swsh"):
         slant, lift, height = slant + 0.025, lift + 3, height + 0.045
     if form in ("medhigh", "finahigh", "swshhigh"):
@@ -163,9 +164,9 @@ class Font:
         self.features = []
         self.layouts = {}
 
-    def outline(self, name, shape, advance):
+    def outline(self, name, shape, advance, slope=SLANT):
         pen = TTGlyphPen(None)
-        sheared_shape = sheared(shape)
+        sheared_shape = sheared(shape, slope)
         draw(sheared_shape, pen)
         glyph = pen.glyph()
         self.glyphs[name] = glyph
@@ -212,7 +213,7 @@ def base_anchors(char, letter, form):
         y_max += shift
     if char in "fłđðhkґ":
         x = round(letter.advance * 0.46)
-    top = max(y_max, 704 if char.isupper() else 317)
+    top = max(y_max, 704 if char.isupper() else 261)
     # Keep below-baseline marks clear of straight and looped descenders.
     bottom = min(33, y_min + 9)
     return (x, round(top)), (x, round(bottom))
@@ -415,16 +416,24 @@ def combine_ligature(font, word, names):
         advance += width
         carets.append(advance)
     if word.startswith("ff"):
-        shapes.append(stroke("0.99 M30 212 C185 267 466 210 607 273", taper=True))
+        shapes.append(stroke("0.99 M30 178 C185 221 500 171 644 228", taper=True))
     if word == "tt":
-        shapes.append(stroke("0.98 M-8 213 C173 277 370 188 549 274", taper=True))
+        shapes.append(stroke("0.98 M-8 181 C185 230 397 161 593 226", taper=True))
     return unary_union(shapes), advance, carets[:-1]
 
 
 def add_symbols(font):
     for char, letter in SYMBOLS.items():
         name = glyph_name(char)
-        font.outline(name, letter.ink, letter.advance)
+        # Figures sit a little lower and have a quieter lean than the text.
+        if char.isdecimal():
+            font.outline(name, transform(letter.ink, scale_y=0.84), letter.advance, slope=0.47)
+        elif char in "±−+×÷=<>≤≥≠≈∞∑∫√∂∏∆∇∈∉∩∪∧∨¬∼→←↑↓↔↕":
+            font.outline(name, letter.ink, letter.advance, slope=0.21)
+        elif char in FRACTIONS or char.isdigit() or char in "€₮$₽£₴₸¥¢№%‰©®™℠Ⓟ":
+            font.outline(name, letter.ink, letter.advance, slope=0.47)
+        else:
+            font.outline(name, letter.ink, letter.advance)
         font.mapping[ord(char)] = name
     font.anchors[glyph_name("◌")] = ((230, 436), (230, 60))
     rules = []
@@ -486,7 +495,8 @@ def build(destination):
     # The integer glyf bounds are authoritative for TrueType sidebearings.
     metrics = {name: (advance, getattr(font.glyphs[name], "xMin", lsb)) for name, (advance, lsb) in font.metrics.items()}
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=1125, descent=-460, lineGap=32)
+    fb.setupHorizontalHeader(ascent=1125, descent=-580, lineGap=32,
+                             caretSlopeRise=1000, caretSlopeRun=round(SLANT * 1000))
     fb.setupNameTable({
         "familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"hovr.type;{VERSION};HovrNovelette-Regular",
         "fullName": f"{FAMILY} Regular", "psName": "HovrNovelette-Regular", "version": f"Version {VERSION}",
@@ -495,9 +505,9 @@ def build(destination):
         "licenseInfoURL": "https://openfontlicense.org/",
         "manufacturer": "hovr.type", "designer": "hovr.type", "description": "A connected manuscript hand for Mongolian Cyrillic and Latin.",
     })
-    fb.setupOS2(version=4, sTypoAscender=1125, sTypoDescender=-460, sTypoLineGap=32, usWinAscent=1180, usWinDescent=480,
-                sxHeight=293, sCapHeight=711, usWeightClass=400, fsSelection=0xC0)
-    fb.setupPost(italicAngle=-11.86, underlinePosition=-135, underlineThickness=38, keepGlyphNames=True)
+    fb.setupOS2(version=4, sTypoAscender=1125, sTypoDescender=-580, sTypoLineGap=32, usWinAscent=1180, usWinDescent=590,
+                sxHeight=240, sCapHeight=711, usWeightClass=400, fsSelection=0xC0)
+    fb.setupPost(italicAngle=-degrees(atan(SLANT)), underlinePosition=-135, underlineThickness=38, keepGlyphNames=True)
     fb.setupHead(fontRevision=float(VERSION), created=3879792000, modified=3879792000)
     fb.font.recalcTimestamp = False
     declarations = "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem cyrl dflt;\nlanguagesystem cyrl MNG;\n"

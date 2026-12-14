@@ -102,8 +102,8 @@ def manuscript():
         "wind makes a long ribbon of it. I think",
         "of the evening you taught me to write",
         "my name in a single stroke.",
-    ), 1011, 87, 101, language="en")
-    proof.set("Yours, Rose", 1720, 126, x=774, feature_tags=("ss01",), language="en")
+    ), 1002, 87, 99, language="en")
+    proof.set("Yours, Rose", 1701, 126, x=774, feature_tags=("ss01",), language="en")
     return proof.image
 
 

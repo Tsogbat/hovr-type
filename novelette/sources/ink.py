@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 from shapely import transform as map_coordinates
 import numpy as np
 
-SLANT = 0.21
+SLANT = 0.795
 
 
 def mix(a, b, t):
@@ -59,7 +59,7 @@ def ink(points, pressure, taper, hairline):
         left, right = points[max(0, i - 1)], points[min(last, i + 1)]
         dx, dy = right[0] - left[0], right[1] - left[1]
         pull = max(0, (-dy + 0.19 * dx) / max(1, hypot(dx, dy)))
-        radius = 10.8 if hairline else 10.7 + 15.3 * pull ** 1.4
+        radius = 10.5 if hairline else 10.5 + 20.0 * pull ** 1.6
         if last < 5 and not hairline:
             radius = 16.5
         elif taper:
@@ -82,9 +82,13 @@ def transform(shape, scale_x=1, scale_y=1, dx=0, dy=0):
 
 
 def pen_height(y, lift, height):
-    rise = np.clip((y - 350) / 375, 0, 1)
-    drop = np.clip(-y / 280, 0, 1)
-    return y * (height + (1 - height) * (rise + drop)) + lift
+    # Separate the small writing zone from the long pen strokes on either
+    # side. Smooth the transitions so the loops keep their continuous curves.
+    rise = np.clip((y - 350) / 365, 0, 1)
+    drop = np.clip(-y / 290, 0, 1)
+    rise = rise * rise * (3 - 2 * rise)
+    drop = drop * drop * (3 - 2 * drop)
+    return y * (height + (1 - height) * rise + (1.26 - height) * drop) + lift
 
 
 def hand(shape, slant, lift, height):
@@ -96,8 +100,8 @@ def hand(shape, slant, lift, height):
     return map_coordinates(shape, project)
 
 
-def sheared(shape):
-    return affine_transform(shape, (1, SLANT, 0, 1, 0, 0))
+def sheared(shape, slope=SLANT):
+    return affine_transform(shape, (1, slope, 0, 1, 0, 0))
 
 
 def draw(shape, pen):

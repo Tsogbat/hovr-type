@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 from functools import lru_cache
 from itertools import product
+from math import atan, degrees, isclose
 from pathlib import Path
 from unicodedata import normalize
 
@@ -124,6 +125,10 @@ def verify():
     for table in ("GSUB", "GPOS", "GDEF", "hmtx"):
         assert desktop.getTableData(table) == web.getTableData(table), table
     head, metrics = desktop["head"], desktop["OS/2"]
+    hhea = desktop["hhea"]
+    assert isclose(hhea.caretSlopeRun / hhea.caretSlopeRise, SLANT, abs_tol=0.001)
+    assert isclose(desktop["post"].italicAngle, -degrees(atan(SLANT)), abs_tol=0.001)
+    assert hhea.ascent >= head.yMax and hhea.descent <= head.yMin
     assert metrics.usWinAscent >= head.yMax and metrics.usWinDescent >= -head.yMin
     assert desktop["name"].getDebugName(1) == "Hovr Novelette"
     required = (set(range(0x20, 0x7F)) | set(range(0xA0, 0x180)) | set(range(0x400, 0x460)) |
