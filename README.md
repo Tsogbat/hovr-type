@@ -12,6 +12,7 @@ Open-source typefaces from a Mongolian type foundry, for traditional Mongolian, 
 | [Hovr Selvedge](selvedge/) | 2 weights with italics | Mongolian Cyrillic, Latin | 0.300 | [ZIP](selvedge/Hovr-Selvedge-0.300.zip?raw=true) |
 | [Tethera Mono](tethera-mono/) | 100–800 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](tethera-mono/Tethera-Mono-1.100.zip?raw=true) |
 | [Picks Display](picks-display/) | 400–900 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](picks-display/release/Picks-Display.zip?raw=true) |
+| [Hovr Novelette](novelette/) | Regular | Mongolian Cyrillic, extended Latin | 0.900 proof | [TTF](novelette/fonts/HovrNovelette-Regular.ttf?raw=true) |
 | [Toos, Togloom, Ayan, Khev](pixel/) | 5 weights each | traditional Mongolian, Mongolian Cyrillic, Latin | 0.700 preview | [ZIP](https://github.com/Tsogbat/hovr-type/releases/download/v0.7.0/hovr-type-pixel-v0.7.0.zip) |
 
 ## Dense Display
@@ -38,6 +39,10 @@ The reading cut for Tethera Terminal, adapted from JetBrains Mono. A taller lowe
 
 Made for Picks and adapted from Geologica: map labels in Bold, scores in Black, with open counters in 6, 8, 9 and Ө for clear figures. [More about Picks Display](picks-display/README.md)
 
+## Hovr Novelette
+
+An original, connected manuscript hand drawn around Mongolian Cyrillic and extended to Latin. Its pen strokes change at the start, middle and end of each word. [Specimens and source](novelette/README.md)
+
 ## Pixel collection
 
 ![Toos, Togloom, Ayan and Khev, each with its weights and a vertical line of traditional Mongolian](illustrations/pixel.png)
@@ -53,6 +58,7 @@ dense-display/   Dense Display: fonts/, source/ UFOs, build.py, release.py
 selvedge/        Hovr Selvedge: fonts/, source/ (Python masters and UFOs)
 tethera-mono/    Tethera Mono: fonts/, upstream/ masters, build.py
 picks-display/   Picks Display: release/, source/ Geologica, build.py
+novelette/       Hovr Novelette: fonts/, pen paths in sources/, proof/
 pixel/           Toos, Togloom, Ayan, Khev: sources/ pixel maps, proofs/
 illustrations/   The images in these read-mes, rendered from the font files
 ```
