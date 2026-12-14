@@ -67,7 +67,7 @@ def extended_letters():
         letters[char] = Letter(advance or original.advance, entry or original.entry, exit or original.exit,
                                unary_union([original.ink, *(stroke(path) for path in paths)]))
 
-    for chars in ("AА BВ CС EЕ HН IІ JЈ KК MМ OО PР TТ XХ aа cс eе iі jј oо yу").split():
+    for chars in ("AА BВ CС EЕ HН IІ JЈ KК MМ OО PР TТ XХ aа cс eе iі jј oо").split():
         latin, cyrillic = chars
         letters[cyrillic] = letters[latin]
 
@@ -146,7 +146,7 @@ def read_symbols():
             char, advance, *paths = "|", paths[0], *paths[1:]
             assert len(paths) >= 1
         symbols[char] = Letter(int(advance), None, None, unary_union([stroke(path) for path in paths if path]))
-    blank_widths = {" ": 252, "\u00a0": 252, "\u2000": 500, "\u2001": 1000, "\u2002": 500, "\u2003": 1000,
+    blank_widths = {" ": 282, "\u00a0": 282, "\u2000": 500, "\u2001": 1000, "\u2002": 500, "\u2003": 1000,
                     "\u2004": 333, "\u2005": 250, "\u2006": 167, "\u2007": 502, "\u2008": 180, "\u2009": 158,
                     "\u200a": 84, "\u202f": 158, "\u200b": 0, "\u200c": 0, "\u200d": 0, "\u2060": 0,
                     "\u200e": 0, "\u200f": 0, "\ufeff": 0}
@@ -163,6 +163,8 @@ MARKS = {int(code, 16): unary_union([stroke(path) for path in paths]) for code, 
 SYMBOLS = read_symbols()
 LETTERS = extended_letters()
 REPEATS = read_letters("repeats.txt")
+JOINED_J = stroke("M101 329 C116 400 149 319 112 124 C94 22 79 -222 0 -285 C-64 -336 -87 -241 -43 -169 C-6 -109 72 23 151 72")
+REPEATS["а"] = REPEATS["a"]
 REPEATS["о"] = REPEATS["o"]
 REPEATS["е"] = REPEATS["e"]
 UNCROSSED = {

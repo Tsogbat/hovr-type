@@ -9,16 +9,17 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from shapely.ops import unary_union
 
-from ink import SLANT, draw, sheared, stroke, transform
-from repertoire import FRACTIONS, LETTERS, MARKS, REPEATS, SYMBOLS, UNCROSSED, accent_recipes
+from ink import SLANT, draw, hand, pen_height, sheared, stroke, transform
+from repertoire import FRACTIONS, JOINED_J, LETTERS, MARKS, REPEATS, SYMBOLS, UNCROSSED, accent_recipes
 
 FAMILY = "Hovr Novelette"
-VERSION = "0.910"
+VERSION = "0.920"
 ROOT = Path(__file__).resolve().parents[1]
-LOW, HIGH = 111, 266
+LOW, HIGH = 49, 195
+OVERHANG = 77
 FORMS = ("", "init", "med", "medhigh", "fina", "finahigh", "swsh", "swshlow", "swshhigh")
 LIGATURES = ("ffi", "ffl", "ff", "fi", "fl", "tt", "ll", "ст", "пр", "лл", "тт")
-DOUBLES = "oоөүуeеэnн"
+DOUBLES = "aаoоөүуeеэnн"
 BARS = "т"
 
 
@@ -45,49 +46,107 @@ def high_exit(letter):
 
 def inlet(anchor, level):
     x, y, *direction = anchor
-    dx, dy = direction or (28, 28)
+    dx, dy = direction or (24, 28)
     if level is None:
-        # At a word head the thin lead begins with a small pen deposit.
-        start_x = max(8, x - 58)
-        start_y = max(64, y - (106 if y > 180 else 38))
-        return stroke(f"0.82 M{start_x} {start_y} C{x - 42} {start_y + 9} {x - dx} {y - dy} {x + 2} {y + 4}",
+        start_y = max(41, y - 123)
+        return stroke(f"M-22 {start_y} C13 {start_y - 9} {x - dx} {y - dy} {x + 3} {y + 4}",
                       taper=True, hairline=True)
-    rise = 12 if level == LOW else 5
-    return stroke(f"M-5 {level - 2} C22 {level + rise} {x - dx} {y - dy} {x + 2} {y + 4}", hairline=True)
+    if level == HIGH:
+        return stroke(f"M-{OVERHANG + 9} {level} C-10 {level} 18 {y} {x + 5} {y}", hairline=True)
+    return stroke(f"M-{OVERHANG + 9} {level - 1} C-27 {level + 14} {x - dx} {y - dy} {x + 3} {y + 2}",
+                  hairline=True)
 
 
-def outlet(anchor, advance, form, char, capital):
+def outlet(anchor, advance, form, char, capital, high):
     x, y, *direction = anchor
     dx, dy = direction or (28, 16)
     if form in {"init", "med", "medhigh"}:
-        level = HIGH if y >= 245 else LOW
-        rise = 14 if level == LOW else 6
-        return (stroke(f"M{x - 3} {y - 1} C{x + dx} {y + dy} {advance - 28} {level - rise} {advance + 5} {level + 2}",
-                       hairline=True), advance)
+        # The end of the body is the join itself. The next letter draws the
+        # complete hairline from that point to its bowl, arch or ascender.
+        return None, x + OVERHANG
     if form.startswith("swsh"):
-        wander = y - 48 if y >= 245 else y - 16
-        return (stroke(f"1.14 M{x - 3} {y - 1} C{x + dx} {y + dy} {advance + 26} {wander - 22} {advance + 105} {wander + 65}",
-                       hairline=True, taper=True), advance + 131)
-    if not capital:
-        if form and char in "aegcnаесгнэ":
-            # Give the common open word endings room to resolve in one low pen stroke.
-            return (stroke(f"1.04 M{x - 4} {y - 1} C{x + 18} {y + 2} {advance - 6} {y + 3} {advance + 13} {y + 41}",
-                           hairline=True, taper=True), advance + 35)
-        terminal_x = max(x + 13, advance - 35)
-        return (stroke(f"0.88 M{x - 3} {y - 1} C{x + 9} {y + 6} {terminal_x - 6} {y + 11} {terminal_x} {y + 25}",
-                       hairline=True, taper=True), advance)
-    return None, advance
+        # Return under compact bowls, lift clear of descenders and keep
+        # high exits aloft. Each curve begins in the direction of the pen.
+        lead = f"M{x - 4} {y} C{x + dx * 3} {y + dy * 3}"
+        if high:
+            tail = f"{lead} {x + 187} {y - 73} {x + 283} {y + 68}"
+        elif char in "gjpqyzfдзуфрүцщ":
+            tail = f"{lead} {x + 170} {y + 151} {x + 281} {y + 110}"
+        elif char in "eеcсэ":
+            tail = (f"{lead} {x + 286} 86 {x + 202} -29 "
+                    f"C{x + 104} -163 {x - 465} -36 {x - 808} -215")
+        elif char in "аaинuшnmпт":
+            tail = (f"{lead} {x + 236} 218 {x + 258} 134 "
+                    f"C{x + 286} 25 {x - 38} -149 {x - 377} -126 "
+                    f"C{x - 528} -116 {x - 464} -37 {x - 339} -71")
+        elif char in "bhlквльъы":
+            tail = (f"{lead} {x + 235} -97 {x + 128} -156 "
+                    f"C{x + 70} -188 {x - 44} -156 {x - 117} -113")
+        else:
+            tail = f"{lead} {x + 169} {y - 53} {x + 315} {y + 89}"
+        return stroke("0.89 " + tail, taper=True), max(advance, x + 310)
+    if capital:
+        return None, advance
+    if high:
+        path = f"M{x - 4} {y} C{x + 22} {y + 6} {advance - 3} {y + 5} {advance + 23} {y + 27}"
+    elif char in "eganлпрмнедаг":
+        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance + 31} {y + 2} {advance + 92} {y + 48}"
+    else:
+        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance - 8} {y + 8} {advance + 29} {y + 50}"
+    return stroke(path, taper=True, hairline=True), advance + (63 if form else 14)
+
+
+# Short, tall and receding strokes of the quill. The baseline changes through
+# the word while the two join levels stay fixed in the writer's coordinates.
+def movement(char, form, letter):
+    if char in "eесcхxгбьъ":
+        slant, lift, height = 0.05, 2, 0.72
+    elif char in "mnиaаоoшдgуyп":
+        slant, lift, height = -0.035, -7, 0.78
+    elif char in "hklfвtнтэ":
+        slant, lift, height = -0.055, 7, 0.76
+    else:
+        slant, lift, height = 0.015, 1, 0.77
+    if form in ("", "init", "swsh"):
+        slant, lift, height = slant + 0.025, lift + 3, height + 0.045
+    if form in ("medhigh", "finahigh", "swshhigh"):
+        slant, lift, height = slant + 0.046, lift - 8, height - 0.03
+    if form in ("fina", "swshlow"):
+        return slant - 0.03, lift + 6, height + 0.025
+    if form in {"init", "med", "medhigh"}:
+        lift = (HIGH if high_exit(letter) else LOW) - letter.exit[1] * height
+    return slant, lift, height
 
 
 def layout_ink(letter, form, char):
-    paths = [letter.ink]
     advance = letter.advance
     if letter.entry:
+        slant, lift, height = movement(char, form, letter)
+
+        def place(anchor):
+            x, y, *direction = anchor
+            y = pen_height(y, lift, height)
+            return round(x + slant * (y - 116)), round(y), *direction
+        ink = letter.ink
+        if char in "jјȷ" and form not in ("", "init", "swsh"):
+            ink = JOINED_J
+            if char != "ȷ":
+                ink = ink.union(stroke("1.31 M129 491 L141 478"))
+        body = hand(ink, slant, lift, height)
+        entry, end = place(letter.entry), place(letter.exit)
         level = {"medhigh": HIGH, "finahigh": HIGH, "swshhigh": HIGH,
                  "med": LOW, "fina": LOW, "swshlow": LOW}.get(form)
-        paths.append(inlet(letter.entry, level))
-    if letter.exit:
-        ending, advance = outlet(letter.exit, advance, form, char, not letter.entry)
+        paths = [body, inlet(entry, level)]
+    else:
+        paths = [letter.ink]
+        end = letter.exit
+        if end and form == "init":
+            x, y, *_ = end
+            target = HIGH if high_exit(letter) else LOW
+            paths = [transform(letter.ink, dy=target - y)]
+            end = (x, target)
+    if end:
+        ending, advance = outlet(end, advance, form, char, not letter.entry, high_exit(letter))
         if ending is not None:
             paths.append(ending)
     return unary_union(paths), advance
@@ -139,12 +198,21 @@ def available_forms(letter):
     return ("",)
 
 
-def base_anchors(char, letter):
+def base_anchors(char, letter, form):
     x_min, y_min, x_max, y_max = letter.ink.bounds
     x = round((x_min + x_max) / 2)
-    if char in "fłđðhkբґ":
+    if letter.entry:
+        slant, lift, height = movement(char, form, letter)
+        y_min = pen_height(y_min, lift, height)
+        y_max = pen_height(y_max, lift, height)
+        x += slant * (y_max - 116)
+    elif form == "init" and letter.exit:
+        shift = (HIGH if high_exit(letter) else LOW) - letter.exit[1]
+        y_min += shift
+        y_max += shift
+    if char in "fłđðhkґ":
         x = round(letter.advance * 0.46)
-    top = max(y_max, 704 if char.isupper() else 433)
+    top = max(y_max, 704 if char.isupper() else 317)
     # Keep below-baseline marks clear of straight and looped descenders.
     bottom = min(33, y_min + 9)
     return (x, round(top)), (x, round(bottom))
@@ -164,17 +232,16 @@ def draw_letters(font):
     for char, letter in LETTERS.items():
         name = glyph_name(char)
         font.mapping[ord(char)] = name
-        font.anchors[name] = base_anchors(char, letter)
         for form in available_forms(letter):
             shape, advance = layout_ink(letter, form, char)
             glyph = form_name(name, form)
             font.outline(glyph, shape, advance)
             font.layouts[glyph] = shape, advance
-            font.anchors[glyph] = font.anchors[name]
+            font.anchors[glyph] = base_anchors(char, letter, form)
             if char in BARS:
-                bar = stroke("0.89 M102 499 C223 533 378 493 512 520")
+                bar = stroke("0.89 M102 395 C223 429 378 389 512 416")
                 font.outline(f"{glyph}.bar", shape.union(bar), advance)
-                font.anchors[f"{glyph}.bar"] = ((305, 544), font.anchors[name][1])
+                font.anchors[f"{glyph}.bar"] = ((305, 440), font.anchors[name][1])
 
     for char, letter in REPEATS.items():
         name = glyph_name(char)
@@ -183,7 +250,7 @@ def draw_letters(font):
             glyph = form_name(name, form) + ".repeat"
             font.outline(glyph, shape, advance)
             font.layouts[glyph] = shape, advance
-            font.anchors[glyph] = base_anchors(char, letter)
+            font.anchors[glyph] = base_anchors(char, letter, form)
 
     for char, (base, marks) in recipes.items():
         direct_base = base
@@ -192,24 +259,24 @@ def draw_letters(font):
         name = glyph_name(char)
         font.mapping[ord(char)] = name
         original = glyph_name(direct_base)
-        top, bottom = font.anchors[original]
-        origin_top, origin_bottom = top, bottom
-        accents = []
-        for mark in marks:
-            top_side = top_mark(mark)
-            x, y = top if top_side else bottom
-            if mark == 0x328:
-                x = round(LETTERS[direct_base].advance * 0.63)
-            if mark == 0x31B:
-                x, y = round(LETTERS[direct_base].advance * 0.75), y - 157
-            accents.append((glyph_name(chr(mark)), *anchor_at(x, y)))
-            if top_side:
-                top = (origin_top[0], y + mark_step(mark))
-            else:
-                bottom = (origin_bottom[0], y + mark_step(mark))
         for form in available_forms(LETTERS[direct_base]):
             glyph = form_name(name, form)
             base_form = form_name(original, form)
+            top, bottom = font.anchors[base_form]
+            origin_top, origin_bottom = top, bottom
+            accents = []
+            for mark in marks:
+                top_side = top_mark(mark)
+                x, y = top if top_side else bottom
+                if mark == 0x328:
+                    x = round(LETTERS[direct_base].advance * 0.63)
+                if mark == 0x31B:
+                    x, y = round(LETTERS[direct_base].advance * 0.75), y - 157
+                accents.append((glyph_name(chr(mark)), *anchor_at(x, y)))
+                if top_side:
+                    top = (origin_top[0], y + mark_step(mark))
+                else:
+                    bottom = (origin_bottom[0], y + mark_step(mark))
             font.composite(glyph, [(base_form, 0, 0), *accents], font.metrics[base_form][0])
             font.anchors[glyph] = top, bottom
     return {**LETTERS, **{char: LETTERS[base] for char, (base, _) in recipes.items()}}
@@ -265,6 +332,7 @@ def letter_features(font, letters):
     ])
 
     ligatures = []
+    swashes = []
     compatibility = {"ff": "ﬀ", "fi": "ﬁ", "fl": "ﬂ", "ffi": "ﬃ", "ffl": "ﬄ", "st": "ﬆ", "ſt": "ﬅ"}
     for word in (*LIGATURES, "st", "ſt"):
         for left, middle, right in (("init", "med", "fina"), ("med", "med", "fina"), ("medhigh", "med", "fina"),
@@ -283,25 +351,35 @@ def letter_features(font, letters):
             font.carets[name] = carets
             if word in LIGATURES:
                 ligatures.append(f"sub {' '.join(names)} by {name};")
+                if right == "fina":
+                    long_name = name + ".swsh"
+                    final = [*names[:-1], names[-1].replace(".fina", ".swshlow")]
+                    shape, advance, carets = combine_ligature(font, word, final)
+                    font.outline(long_name, shape, advance)
+                    font.layouts[long_name] = shape, advance
+                    font.carets[long_name] = carets
+                    font.ligature_anchors[long_name] = font.ligature_anchors[name]
+                    swashes.append(f"sub {name} by {long_name};")
             if left == "init" and right == "fina":
                 preferred = compatibility.get(word)
                 if preferred:
                     font.mapping[ord(preferred)] = name
     font.feature("liga", ligatures)
+    font.feature("hist", [f"sub {form_name('s', form)} by {form_name(glyph_name('ſ'), form)};"
+                          for form in ("init", "med", "medhigh")])
     barred_ligatures = []
     for name in font.carets:
         if name.startswith(f"lig_{glyph_name('т')}_{glyph_name('т')}."):
             shape, width = font.layouts[name]
             cut = name + ".bar"
-            x = width - 119
-            bar = stroke(f"0.89 M105 502 C345 554 {x - 218} 489 {x} 527")
+            x = width - (347 if name.endswith(".swsh") else 119)
+            bar = stroke(f"0.89 M105 398 C345 450 {x - 218} 385 {x} 423")
             font.outline(cut, shape.union(bar), width)
             barred_ligatures.append((name, cut))
     for name, cut in barred_ligatures:
         font.carets[cut] = font.carets[name]
         font.ligature_anchors[cut] = font.ligature_anchors[name]
 
-    swashes = []
     for letter, form in ((low_exit, ""), (high, ""), (lower, "fina"), (lower, "finahigh")):
         suffix = {"": "swsh", "fina": "swshlow", "finahigh": "swshhigh"}[form]
         for char in letter:
@@ -328,13 +406,18 @@ def combine_ligature(font, word, names):
         if (word.startswith("ff") and char == "f") or word == "tt":
             # The pen crosses a pair of stems in one stroke, after writing both shafts.
             ink, width = layout_ink(UNCROSSED[char], glyph.split(".")[1], char)
+        if position == 1 and word in ("ст", "пр"):
+            # Draw the second letter closer in, starting at the same join.
+            scale = 0.91 if word == "ст" else 0.94
+            ink = transform(ink, scale_x=scale, dx=(scale - 1) * OVERHANG)
+            width = round(width * scale) if glyph.endswith(".med") else round((width + OVERHANG) * scale) - OVERHANG
         shapes.append(transform(ink, dx=advance))
         advance += width
         carets.append(advance)
     if word.startswith("ff"):
-        shapes.append(stroke("0.99 M47 354 C150 385 388 353 534 379", taper=True))
+        shapes.append(stroke("0.99 M30 212 C185 267 466 210 607 273", taper=True))
     if word == "tt":
-        shapes.append(stroke("0.98 M40 354 C135 387 390 352 497 380", taper=True))
+        shapes.append(stroke("0.98 M-8 213 C173 277 370 188 549 274", taper=True))
     return unary_union(shapes), advance, carets[:-1]
 
 
@@ -413,8 +496,8 @@ def build(destination):
         "manufacturer": "hovr.type", "designer": "hovr.type", "description": "A connected manuscript hand for Mongolian Cyrillic and Latin.",
     })
     fb.setupOS2(version=4, sTypoAscender=1125, sTypoDescender=-460, sTypoLineGap=32, usWinAscent=1180, usWinDescent=480,
-                sxHeight=406, sCapHeight=711, usWeightClass=400, fsSelection=0xC0)
-    fb.setupPost(italicAngle=-14.0, underlinePosition=-135, underlineThickness=38, keepGlyphNames=True)
+                sxHeight=293, sCapHeight=711, usWeightClass=400, fsSelection=0xC0)
+    fb.setupPost(italicAngle=-11.86, underlinePosition=-135, underlineThickness=38, keepGlyphNames=True)
     fb.setupHead(fontRevision=float(VERSION), created=3879792000, modified=3879792000)
     fb.font.recalcTimestamp = False
     declarations = "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem cyrl dflt;\nlanguagesystem cyrl MNG;\n"

@@ -12,7 +12,7 @@ Open-source typefaces from a Mongolian type foundry, for traditional Mongolian, 
 | [Hovr Selvedge](selvedge/) | 2 weights with italics | Mongolian Cyrillic, Latin | 0.300 | [ZIP](selvedge/Hovr-Selvedge-0.300.zip?raw=true) |
 | [Tethera Mono](tethera-mono/) | 100–800 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](tethera-mono/Tethera-Mono-1.100.zip?raw=true) |
 | [Picks Display](picks-display/) | 400–900 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](picks-display/release/Picks-Display.zip?raw=true) |
-| [Hovr Novelette](novelette/) | Regular | Mongolian Cyrillic, extended Latin | 0.910 proof | [TTF](novelette/fonts/HovrNovelette-Regular.ttf?raw=true) |
+| [Hovr Novelette](novelette/) | Regular | Mongolian Cyrillic, extended Latin | 0.920 proof | [TTF](novelette/fonts/HovrNovelette-Regular.ttf?raw=true) |
 | [Toos, Togloom, Ayan, Khev](pixel/) | 5 weights each | traditional Mongolian, Mongolian Cyrillic, Latin | 0.700 preview | [ZIP](https://github.com/Tsogbat/hovr-type/releases/download/v0.7.0/hovr-type-pixel-v0.7.0.zip) |
 
 ## Dense Display

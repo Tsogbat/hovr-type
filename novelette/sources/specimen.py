@@ -1,17 +1,19 @@
-"""Render the two-page Novelette specimen with the generated TrueType font and HarfBuzz."""
+"""Render the three-page Novelette specimen with the generated TrueType font and HarfBuzz."""
 
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, features
 
+from build import VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "fonts/HovrNovelette-Regular.ttf"
 SIZE = (1560, 1910)
 MARGIN = 128
-PAPER = "#f8f2e6"
-INK = "#25243a"
-MUTED = "#625440"
-GOLD = "#9a7549"
+PAPER = "#faf5e9"
+INK = "#271b19"
+MUTED = "#72453a"
+GOLD = "#b79778"
 
 
 def typography(size):
@@ -19,7 +21,8 @@ def typography(size):
 
 
 def label_font(size):
-    for path in ("/System/Library/Fonts/Menlo.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"):
+    for path in ("/System/Library/Fonts/Supplemental/Baskerville.ttc",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"):
         if Path(path).is_file():
             return ImageFont.truetype(path, size)
     return ImageFont.load_default(size=size)
@@ -29,12 +32,15 @@ class Specimen:
     def __init__(self, title, folio):
         self.image = Image.new("RGB", SIZE, PAPER)
         self.page = ImageDraw.Draw(self.image)
-        self.label(title, 110)
-        self.label(folio, SIZE[1] - 87)
+        self.label("H O V R     T Y P E", 110)
+        self.page.text((SIZE[0] - MARGIN, 110), title, font=label_font(25), fill=MUTED, anchor="rs")
+        self.label(folio, SIZE[1] - 77)
+        self.page.text((SIZE[0] - MARGIN, SIZE[1] - 77), f"Novelette     /     {VERSION}",
+                       font=label_font(25), fill=MUTED, anchor="rs")
         self.rule(152, width=2)
         self.rule(SIZE[1] - 124, width=1)
 
-    def label(self, string, y, x=MARGIN, size=21, color=MUTED):
+    def label(self, string, y, x=MARGIN, size=25, color=MUTED):
         self.page.text((x, y), string, font=label_font(size), fill=color, anchor="ls")
 
     def set(self, string, y, size, x=MARGIN, limit=None, feature_tags=(), color=INK, language="mn"):
@@ -48,26 +54,63 @@ class Specimen:
     def rule(self, y, width=1):
         self.page.line((MARGIN, y, SIZE[0] - MARGIN, y), fill=GOLD, width=width)
 
+    def lines(self, lines, y, size, leading, language="mn", x=MARGIN, color=INK, tags=()):
+        font = typography(size)
+        bounds = [font.getbbox(line, anchor="ls", language=language, features=list(tags)) for line in lines]
+        width = max(right for _, _, right, _ in bounds)
+        size = min(size, int(size * (SIZE[0] - MARGIN - x) / width))
+        for i, line in enumerate(lines):
+            self.set(line, y + i * leading, size, x=x, language=language, color=color, feature_tags=tags)
+
 
 def cover():
-    proof = Specimen("hovr.type    /    гар бичмэл", "Hovr Novelette Regular    /    Сорьц 0.910")
-    proof.set("Novelette", 454, 272, language="en")
-    proof.rule(563)
-    proof.set("Цонхны цаана", 817, 185)
-    proof.set("Шөнөжин цас оржээ.", 1011, 96)
-    proof.set("Өглөө цонхоо нээхэд гудамжинд", 1140, 81)
-    proof.set("ганц ч мөр байсангүй. Би чиний нэрийг", 1258, 81)
-    proof.set("бичээд, бэх хаттал цонхны дэргэд суулаа.", 1376, 81)
-    proof.rule(1477)
-    proof.set("Snow had fallen all night. In the morning", 1583, 60, language="en")
-    proof.set("the street held no footprints. I wrote your", 1667, 60, language="en")
-    proof.set("name and sat by the window until the ink dried.", 1751, 60, language="en")
+    proof = Specimen("M A N U S C R I P T     H A N D",
+                     "I      /      Mongolian Cyrillic    &    Latin")
+    proof.set("Novelette", 479, 358, x=159, feature_tags=("ss01",), language="en")
+    proof.rule(640)
+    proof.set("Цонхны цаана", 855, 179, color="#842f29")
+    proof.lines((
+        "Шөнөжин цас оржээ. Өглөө цонхоо",
+        "нээхэд гудамжинд ганц ч мөр байсангүй.",
+        "Би чиний нэрийг бичээд, бэх хаттал",
+        "цонхны дэргэд суулаа.",
+    ), 1024, 96, 124)
+    proof.rule(1470)
+    proof.lines((
+        "Snow had fallen all night. In the morning the street held",
+        "no footprints. I wrote your name and sat by the window",
+        "until the ink dried.",
+    ), 1569, 70, 73, language="en")
+    return proof.image
+
+
+def manuscript():
+    proof = Specimen("I N     T H E     M A R G I N S",
+                     "II      /      Latin    ·    Long s    ·    Swash endings")
+    proof.label("WILLIAM SHAKESPEARE     /     SONNET XVIII, LINES 1–2", 257)
+    proof.lines((
+        "Shall I compare thee to a summer’s day?",
+        "Thou art more lovely and more temperate.",
+    ), 407, 105, 135, language="en", tags=("hist",))
+    proof.rule(636)
+    proof.set("A letter in winter", 866, 164, color="#842f29", language="en")
+    proof.lines((
+        "My dear,",
+        "I have left the lamp in the window.",
+        "Across the river, another light has come",
+        "on, so near the water that the slightest",
+        "wind makes a long ribbon of it. I think",
+        "of the evening you taught me to write",
+        "my name in a single stroke.",
+    ), 1011, 87, 101, language="en")
+    proof.set("Yours, Rose", 1720, 126, x=774, feature_tags=("ss01",), language="en")
     return proof.image
 
 
 def detail():
-    proof = Specimen("hovr.type    /    repertoire and connections", "Hovr Novelette Regular    /    0.910")
-    proof.label("Монгол кирилл", 221)
+    proof = Specimen("C H A R A C T E R S",
+                     "III      /      Repertoire    &    connections")
+    proof.label("Mongolian Cyrillic", 221)
     for line, y in zip(("А Б В Г Д Е Ё Ж З И Й К Л М Н О Ө", "П Р С Т У Ү Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
                         "а б в г д е ё ж з и й к л м н о ө", "п р с т у ү ф х ц ч ш щ ъ ы ь э ю я"),
                        (325, 431, 543, 655)):
@@ -94,10 +137,11 @@ def render():
         raise RuntimeError("Pillow needs libraqm to proof the OpenType joins.")
     output = ROOT / "proof"
     output.mkdir(exist_ok=True)
-    first, second = cover(), detail()
+    first, second, third = cover(), manuscript(), detail()
     first.save(output / "Novelette-specimen.webp", quality=91, method=6)
-    second.save(output / "Novelette-characters.webp", quality=91, method=6)
-    first.save(output / "Novelette-specimen.pdf", save_all=True, append_images=[second], resolution=180,
+    second.save(output / "Novelette-manuscript.webp", quality=93, method=6)
+    third.save(output / "Novelette-characters.webp", quality=91, method=6)
+    first.save(output / "Novelette-specimen.pdf", save_all=True, append_images=[second, third], quality=95, resolution=180,
                title="Hovr Novelette — manuscript proof", author="hovr.type",
                creationDate="D:20261214000000Z", modDate="D:20261214000000Z")
 

@@ -1,15 +1,17 @@
-"""Expand the drawn centerlines into outlines using a pressure-sensitive round nib."""
+"""Expand the drawn centerlines into outlines using a pressure-sensitive angled quill."""
 
 from functools import lru_cache
-from math import ceil, hypot
+from math import ceil, cos, hypot, pi, sin
 from re import findall
 
 from shapely.affinity import affine_transform
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+from shapely import transform as map_coordinates
+import numpy as np
 
-SLANT = 0.25
+SLANT = 0.21
 
 
 def mix(a, b, t):
@@ -45,20 +47,28 @@ def paths(source):
         yield points
 
 
+# Elliptical quill cut on a diagonal. The middle of a pull spreads the tines.
+NIB = [(cos(angle) + 0.20 * sin(angle), -0.34 * cos(angle) + 0.64 * sin(angle))
+       for angle in (i * pi / 10 for i in range(20))]
+
+
 def ink(points, pressure, taper, hairline):
-    discs = []
+    impressions = []
+    last = len(points) - 1
     for i, (x, y) in enumerate(points):
-        before = points[max(0, i - 1)]
-        after = points[min(len(points) - 1, i + 1)]
-        dx, dy = after[0] - before[0], after[1] - before[1]
-        down = max(0, -dy / max(1, hypot(dx, dy)))
-        fullness = 0.88 + 0.12 * min(1, i / 7, (len(points) - 1 - i) / 7)
-        # Upstrokes carry the point of the nib. Pressure builds only as the hand pulls down.
-        radius = (9.15 if hairline else 8.45 + 13.65 * down ** 1.46) * pressure * fullness
-        if taper:
-            radius *= min(1, 0.32 + (len(points) - 1 - i) / 10, 0.54 + i / 7)
-        discs.append(Point(x, y).buffer(radius, quad_segs=7))
-    return unary_union([a.union(b).convex_hull for a, b in zip(discs, discs[1:])])
+        left, right = points[max(0, i - 1)], points[min(last, i + 1)]
+        dx, dy = right[0] - left[0], right[1] - left[1]
+        pull = max(0, (-dy + 0.19 * dx) / max(1, hypot(dx, dy)))
+        radius = 10.8 if hairline else 10.7 + 15.3 * pull ** 1.4
+        if last < 5 and not hairline:
+            radius = 16.5
+        elif taper:
+            radius *= min(1, 0.23 + (last - i) / 16, 0.55 + i / 9)
+        elif not hairline:
+            radius *= min(1, 0.49 + (last - i) / 9, 0.54 + i / 8)
+        radius *= pressure
+        impressions.append(Polygon([(x + radius * u, y + radius * v) for u, v in NIB]))
+    return unary_union([a.union(b).convex_hull for a, b in zip(impressions, impressions[1:])])
 
 
 @lru_cache(maxsize=None)
@@ -69,6 +79,21 @@ def stroke(source, taper=False, hairline=False):
 
 def transform(shape, scale_x=1, scale_y=1, dx=0, dy=0):
     return affine_transform(shape, (scale_x, 0, 0, scale_y, dx, dy))
+
+
+def pen_height(y, lift, height):
+    rise = np.clip((y - 350) / 375, 0, 1)
+    drop = np.clip(-y / 280, 0, 1)
+    return y * (height + (1 - height) * (rise + drop)) + lift
+
+
+def hand(shape, slant, lift, height):
+    """Keep the bowl compact and let the upper loop open out above it."""
+    def project(xy):
+        x, y = xy[:, 0], xy[:, 1]
+        y = pen_height(y, lift, height)
+        return np.column_stack((x + slant * (y - 116), y))
+    return map_coordinates(shape, project)
 
 
 def sheared(shape):
