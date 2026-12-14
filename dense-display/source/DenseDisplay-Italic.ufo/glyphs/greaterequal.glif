@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="greaterequal" format="2">
+  <advance width="299"/>
+  <unicode hex="2265"/>
+  <outline>
+    <contour>
+      <point x="18" y="339" type="line"/>
+      <point x="26" y="278" type="line"/>
+      <point x="266" y="452" type="line" smooth="yes"/>
+      <point x="270" y="455"/>
+      <point x="274" y="461" type="qcurve" smooth="yes"/>
+      <point x="277" y="466"/>
+      <point x="279" y="471" type="qcurve"/>
+      <point x="280" y="477"/>
+      <point x="280" y="483" type="qcurve" smooth="yes"/>
+      <point x="280" y="488"/>
+      <point x="278" y="492" type="qcurve"/>
+      <point x="277" y="496"/>
+      <point x="274" y="499" type="qcurve"/>
+      <point x="106" y="731" type="line"/>
+      <point x="71" y="645" type="line"/>
+      <point x="225" y="476" type="line"/>
+    </contour>
+    <contour>
+      <point x="-4" y="179" type="line"/>
+      <point x="212" y="179" type="line"/>
+      <point x="226" y="260" type="line"/>
+      <point x="10" y="260" type="line"/>
+    </contour>
+  </outline>
+</glyph>

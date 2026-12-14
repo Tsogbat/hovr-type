@@ -1,61 +1,64 @@
 # hovr.type
 
-Open-source typefaces from a Mongolian type foundry. This first collection explores 8-bit game lettering through traditional Mongolian, Mongolian Cyrillic and basic Latin.
+![hovr.type: Dense Display on an ultramarine band, Tethera Mono, Hovr Selvedge, Toos, Picks Display and a vertical line of traditional Mongolian](illustrations/hovr-type.png)
 
-[Download all 20 fonts](https://github.com/Tsogbat/hovr-type/releases/download/v0.7.0/hovr-type-pixel-v0.7.0.zip) · [Releases](https://github.com/Tsogbat/hovr-type/releases) · [SIL Open Font License 1.1](OFL.txt)
+Open-source typefaces from a Mongolian type foundry, for traditional Mongolian, Mongolian Cyrillic and Latin. Every family in this repository is free to use, modify and share under the [SIL Open Font License 1.1](OFL.txt).
 
-![Toos specimen with Latin, Mongolian Cyrillic and vertical Mongolian lettering in Regular and Bold](proofs/toos-proof.png)
+![The collection: each of the eight families set in its own face](illustrations/collection.png)
 
-## Terminal family
+| Family | Styles | Scripts | Version | Download |
+| --- | --- | --- | --- | --- |
+| [Dense Display](dense-display/) | 4 weights with italics | Mongolian Cyrillic, Latin | 0.700 | [ZIP](dense-display/DenseDisplay-Family.zip?raw=true) |
+| [Hovr Selvedge](selvedge/) | 2 weights with italics | Mongolian Cyrillic, Latin | 0.300 | [ZIP](selvedge/Hovr-Selvedge-0.300.zip?raw=true) |
+| [Tethera Mono](tethera-mono/) | 100–800 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](tethera-mono/Tethera-Mono-1.100.zip?raw=true) |
+| [Picks Display](picks-display/) | 400–900 with italics, variable | Mongolian Cyrillic, Latin | 1.100 | [ZIP](picks-display/release/Picks-Display.zip?raw=true) |
+| [Toos, Togloom, Ayan, Khev](pixel/) | 5 weights each | traditional Mongolian, Mongolian Cyrillic, Latin | 0.700 preview | [ZIP](https://github.com/Tsogbat/hovr-type/releases/download/v0.7.0/hovr-type-pixel-v0.7.0.zip) |
 
-[Tethera Mono](tethera-mono/README.md) is the hovr.type family for Tethera Terminal. Eight weights have matching italics, with variable desktop and web builds and a no-ligature edition. Adapted from JetBrains Mono under the SIL Open Font License. [Download the family](tethera-mono/Tethera-Mono-1.100.zip?raw=true).
+## Dense Display
 
-![Tethera Mono with a terminal text sample and its eight upright and italic weights](tethera-mono/Specimen.png)
+![Dense Display: ӨГЛӨӨНИЙ ҮҮЛ in Black, its weights and italics, and the construction of Ө](illustrations/dense-display.png)
+
+A condensed display family for headlines. The capitals stand tall and narrow, so a long Mongolian line still fits one measure. [More about Dense Display](dense-display/README.md)
+
+## Hovr Selvedge
+
+![Hovr Selvedge: Хөвөө in Italic, the four styles, and the construction of Ү](illustrations/selvedge.png)
+
+A high-contrast display serif with fine, lightly bracketed serifs and an italic that leans into its curves. [More about Hovr Selvedge](selvedge/README.md)
+
+## Tethera Mono
+
+![Tethera Mono: Өгөгдөл in ExtraBold, the eight weights, and the construction of e](illustrations/tethera-mono.png)
+
+The reading cut for Tethera Terminal, adapted from JetBrains Mono. A taller lowercase and a curved l keep l, I and 1 apart when code runs small. A no-ligature NL edition ships alongside. [More about Tethera Mono](tethera-mono/README.md)
+
+## Picks Display
+
+![Picks Display: picks 9.4 in Black, the weights from 400 to 900, and the construction of 9](illustrations/picks-display.png)
+
+Made for Picks and adapted from Geologica: map labels in Bold, scores in Black, with open counters in 6, 8, 9 and Ө for clear figures. [More about Picks Display](picks-display/README.md)
 
 ## Pixel collection
 
-| Typeface | Design | Specimen |
-| --- | --- | --- |
-| Toos | Broad counters and stepped shoulders, drawn around vertical Mongolian | [PDF](proofs/toos-specimens.pdf) · [Figures and symbols](proofs/toos-symbols.png) |
-| Togloom | Wide capitals and heavy figures for game titles and scoreboards | [PNG](proofs/togloom.png) |
-| Ayan | Condensed lettering for compact interfaces | [PNG](proofs/ayan.png) |
-| Khev | Proportional lettering for manuals, posters and headlines | [PNG](proofs/khev.png) |
+![Toos, Togloom, Ayan and Khev, each with its weights and a vertical line of traditional Mongolian](illustrations/pixel.png)
 
-Each family ships five upright TTFs in Light (300), Regular (400), Medium (500), Bold (700) and Heavy (900). They share printable ASCII, the Mongolian Cyrillic alphabet, tabular Western and Mongolian digits, six Mongolian punctuation marks, and typography, currency, math, arrow and interface symbols.
+8-bit game lettering through traditional Mongolian, Mongolian Cyrillic and Latin. The four families share one grid. Toos is drawn around vertical Mongolian, Togloom is for game titles and scoreboards, Ayan for compact interfaces, and Khev for manuals, posters and headlines. [More about the pixel collection](pixel/README.md)
 
-Traditional Mongolian letterforms and joining ligatures in this preview cover the specimen words. Full Hudum coverage and variation selectors are pending. OpenType features also include a Latin `fi` ligature and a discretionary Cyrillic `ст` ligature.
+## Repository
 
-To install, unzip the download and open the TTFs in your system font installer. Look for Hovr Toos, Hovr Togloom, Hovr Ayan and Hovr Khev in the font menu.
+Each family keeps its fonts, editable sources, build script, read-me and licence in its own folder:
 
-## Build the fonts
-
-With Python 3.10 or newer, install the build dependency and compile the editable pixel maps into TTFs.
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-python sources/build.py
+```
+dense-display/   Dense Display: fonts/, source/ UFOs, build.py, release.py
+selvedge/        Hovr Selvedge: fonts/, source/ (Python masters and UFOs)
+tethera-mono/    Tethera Mono: fonts/, upstream/ masters, build.py
+picks-display/   Picks Display: release/, source/ Geologica, build.py
+pixel/           Toos, Togloom, Ayan, Khev: sources/ pixel maps, proofs/
+illustrations/   The images in these read-mes, rendered from the font files
 ```
 
-The output goes to `proofs/fonts/`. Run `python sources/build.py toos` to build Toos alone.
+The build steps for each family are in its read-me. To redraw the illustrations, install fontTools, HarfBuzz (for `hb-view` and `hb-shape`) and Chrome, then run `python illustrations/build.py`. Set `HOVR_CHROME` if Chrome is not in the usual macOS place. Every specimen is set in the family it names, the construction drawings are traced from the font outlines, and the traditional Mongolian is shaped by HarfBuzz from the font file.
 
-## Rebuild the specimens
+## License
 
-Install HarfBuzz so `hb-shape` is on your PATH, then run the specimen scripts. For PNG and PDF output, install Puppeteer Core with Node.js and point `HOVR_CHROME` to Chrome or Chromium.
-
-```sh
-python sources/specimens.py
-python sources/toos_specimens.py
-npm install --no-save --package-lock=false puppeteer-core@24.43.1
-HOVR_CHROME=/path/to/chrome node sources/export.mjs
-```
-
-## License and references
-
-The font binaries, glyph recipes and font build tools are licensed under the [SIL Open Font License 1.1](OFL.txt). The pixel maps and stepped outlines are original. Unicode and Noto Sans Mongolian informed the shaping work.
-
-- [Unicode Mongolian specification](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-13/)
-- [Unicode Technical Note #57](https://unicode.org/notes/tn57/)
-- [Noto Sans Mongolian reference builds](https://notofonts.github.io/mongolian/)
-- [Toos cover illustration and art direction](proofs/art/toos-gobi-dust.prompt.txt)
+All fonts and their sources are licensed under the SIL Open Font License 1.1. Each family folder carries its own `OFL.txt` with its copyright notice. Dense Display and Hovr Selvedge reserve their font names. Tethera Mono and Picks Display keep the JetBrains Mono and Geologica copyrights alongside the hovr.type modifications.

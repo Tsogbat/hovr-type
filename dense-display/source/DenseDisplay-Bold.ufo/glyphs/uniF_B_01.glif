@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uniFB01" format="2">
+  <advance width="289"/>
+  <unicode hex="FB01"/>
+  <outline>
+    <contour>
+      <point x="49" y="0" type="line"/>
+      <point x="136" y="0" type="line"/>
+      <point x="136" y="718" type="line"/>
+      <point x="185" y="718" type="line"/>
+      <point x="185" y="0" type="line"/>
+      <point x="272" y="0" type="line"/>
+      <point x="272" y="825" type="line"/>
+      <point x="136" y="825" type="line"/>
+      <point x="136" y="900" type="line" smooth="yes"/>
+      <point x="136" y="955"/>
+      <point x="160" y="955" type="qcurve" smooth="yes"/>
+      <point x="174" y="955" type="line"/>
+      <point x="174" y="941" type="line"/>
+      <point x="249" y="941" type="line"/>
+      <point x="249" y="975" type="line" smooth="yes"/>
+      <point x="249" y="1042"/>
+      <point x="192" y="1042" type="qcurve" smooth="yes"/>
+      <point x="158" y="1042" type="line" smooth="yes"/>
+      <point x="49" y="1042"/>
+      <point x="49" y="899" type="qcurve" smooth="yes"/>
+      <point x="49" y="825" type="line"/>
+      <point x="13" y="825" type="line"/>
+      <point x="13" y="718" type="line"/>
+      <point x="49" y="718" type="line"/>
+    </contour>
+  </outline>
+</glyph>

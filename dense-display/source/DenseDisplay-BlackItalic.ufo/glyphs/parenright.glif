@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="parenright" format="2">
+  <advance width="197"/>
+  <unicode hex="0029"/>
+  <outline>
+    <contour>
+      <point x="131" y="1061" type="line" smooth="yes"/>
+      <point x="153" y="954"/>
+      <point x="143" y="811" type="qcurve" smooth="yes"/>
+      <point x="139" y="747"/>
+      <point x="117" y="606" type="qcurve" smooth="yes"/>
+      <point x="106" y="531"/>
+      <point x="89" y="437" type="qcurve" smooth="yes"/>
+      <point x="51" y="217"/>
+      <point x="12" y="70" type="qcurve" smooth="yes"/>
+      <point x="-25" y="-56"/>
+      <point x="-85" y="-172" type="qcurve"/>
+      <point x="-90" y="-183" type="line"/>
+      <point x="-1" y="-183" type="line"/>
+      <point x="2" y="-177" type="line"/>
+      <point x="62" y="-71"/>
+      <point x="102" y="54" type="qcurve" smooth="yes"/>
+      <point x="145" y="209"/>
+      <point x="185" y="437" type="qcurve" smooth="yes"/>
+      <point x="227" y="672"/>
+      <point x="238" y="826" type="qcurve" smooth="yes"/>
+      <point x="245" y="965"/>
+      <point x="221" y="1066" type="qcurve"/>
+      <point x="219" y="1072" type="line"/>
+      <point x="129" y="1072" type="line"/>
+    </contour>
+  </outline>
+</glyph>

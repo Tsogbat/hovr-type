@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="colon" format="2">
+  <advance width="144"/>
+  <unicode hex="003A"/>
+  <outline>
+    <contour>
+      <point x="72" y="506" type="qcurve" smooth="yes"/>
+      <point x="90" y="506"/>
+      <point x="103" y="522" type="qcurve" smooth="yes"/>
+      <point x="117" y="540"/>
+      <point x="117" y="589"/>
+      <point x="103" y="622" type="qcurve" smooth="yes"/>
+      <point x="90" y="656"/>
+      <point x="54" y="656"/>
+      <point x="41" y="622" type="qcurve" smooth="yes"/>
+      <point x="27" y="589"/>
+      <point x="27" y="540"/>
+      <point x="41" y="522" type="qcurve" smooth="yes"/>
+      <point x="54" y="506"/>
+    </contour>
+    <contour>
+      <point x="72" y="1" type="qcurve" smooth="yes"/>
+      <point x="90" y="1"/>
+      <point x="103" y="18" type="qcurve" smooth="yes"/>
+      <point x="117" y="35"/>
+      <point x="117" y="84"/>
+      <point x="103" y="102" type="qcurve" smooth="yes"/>
+      <point x="90" y="120"/>
+      <point x="54" y="120"/>
+      <point x="41" y="102" type="qcurve" smooth="yes"/>
+      <point x="27" y="84"/>
+      <point x="27" y="35"/>
+      <point x="41" y="18" type="qcurve" smooth="yes"/>
+      <point x="54" y="1"/>
+    </contour>
+  </outline>
+</glyph>

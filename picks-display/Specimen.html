@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picks Display — Family specimen</title>
+<link rel="stylesheet" href="Web/PicksDisplay.css">
+<style>
+:root{background:#d5d7d0;color:#0e0f0c;font:14px/1.4 Arial,system-ui,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,ol{margin:0}
+main{max-width:794px;margin:24px auto;background:#f2f3ee}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:1em;padding:16px 5%;font-size:12px}
+header strong{font:900 26px/1 "Picks Display",sans-serif;letter-spacing:-.065em;font-kerning:none}
+.hero{padding:19px 5% 21px;background:#c8ff2e}
+h1{font:800 clamp(30px,6.5vw,56px)/1.05 "Picks Display",sans-serif;letter-spacing:-.045em}
+.score{display:flex;align-items:baseline;gap:4%}
+.score b{font:900 clamp(96px,22vw,170px)/1 "Picks Display",sans-serif;letter-spacing:-.055em;margin-left:-.04em}
+.score figcaption{font:italic 400 clamp(15px,2.8vw,22px)/1.15 "Picks Display",sans-serif}
+.weights,.alphabet,.symbols{padding:16px 5%}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+th{font:500 12px/1.25 Arial,sans-serif;text-align:left;padding:5px 0}
+thead th:first-child{width:16%}
+tbody td,tbody th{border-top:1px solid #c9ccc3}
+tbody td{font:var(--w) clamp(18px,4.35vw,36px)/1.12 "Picks Display",sans-serif;letter-spacing:-.025em;padding:7px 0}
+tbody td:last-child{font-style:italic}
+.symbols{background:#10120e;color:#f2f3ee;padding-top:18px;padding-bottom:18px}
+h2{font:600 13px/1.25 Arial,sans-serif;margin-bottom:.6em}
+.symbols ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;padding:0;gap:6px 3px}
+.symbols li{display:flex;flex-direction:column;align-items:flex-start;padding-top:5px}
+.symbols b{font:700 35px/1.05 "Picks Display",sans-serif;color:#c8ff2e;font-variant-ligatures:discretionary-ligatures}
+code{font:12px/1.5 ui-monospace,monospace;color:#e1e6d7}
+.alphabet p{font:700 clamp(15px,2.9vw,23px)/1.23 "Picks Display",sans-serif;overflow-wrap:anywhere}
+.alphabet p+p{margin-top:5px}
+.alphabet p:last-child{font-style:italic;font-weight:400}
+footer{margin:0 5%;padding:13px 0 16px;border-top:1px solid #c9ccc3}
+@media(max-width:540px){main{margin:0}.symbols ol{grid-template-columns:repeat(4,1fr)}thead th:first-child{width:18%}header,footer,th{font-size:10px}.score figcaption{max-width:9em}}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:#f2f3ee;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:0;max-width:none}header,footer{padding-block:20px}.weights,.alphabet,.symbols{padding-block:20px}tbody td{padding-block:12px}.symbols li{padding-block:4px}}
+</style>
+<main>
+  <header><strong>picks</strong><span>Family specimen &nbsp; / &nbsp; 1.100</span></header>
+  <section class="hero"><h1>Picks Display</h1><figure class="score"><b>9.4</b><figcaption lang="mn">Найзуудын оноо</figcaption></figure></section>
+  <section class="weights" aria-label="Four weights in upright and italic">
+    <table>
+      <thead><tr><th>Weight</th><th>Upright</th><th>Italic</th></tr></thead>
+      <tbody>
+        <tr style="--w:400"><th>Regular<br>400</th><td>Morning coffee</td><td>Morning coffee</td></tr>
+        <tr style="--w:700"><th>Bold<br>700</th><td lang="mn">Үдээс хойш</td><td lang="mn">Үдээс хойш</td></tr>
+        <tr style="--w:800"><th>ExtraBold<br>800</th><td>Ulaanbaatar</td><td>Ulaanbaatar</td></tr>
+        <tr style="--w:900"><th>Black<br>900</th><td lang="mn">Өглөөний кофе</td><td lang="mn">Өглөөний кофе</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="symbols"><h2>Symbol shortcuts · Discretionary Ligatures</h2><ol>
+    <li><b aria-label="Place marker">:pin:</b><code>:pin:</code></li>
+    <li><b aria-label="Open now">:open:</b><code>:open:</code></li>
+    <li><b aria-label="Ranking">:rank:</b><code>:rank:</code></li>
+    <li><b aria-label="Left arrow">&lt;-</b><code>&lt;-</code></li>
+    <li><b aria-label="Right arrow">-&gt;</b><code>-&gt;</code></li>
+    <li><b aria-label="Two-way arrow">&lt;-&gt;</b><code>&lt;-&gt;</code></li>
+    <li><b aria-label="Less or equal">&lt;=</b><code>&lt;=</code></li>
+    <li><b aria-label="Greater or equal">&gt;=</b><code>&gt;=</code></li>
+    <li><b aria-label="Not equal">!=</b><code>!=</code></li>
+    <li><b aria-label="Approximately">~=</b><code>~=</code></li>
+    <li><b aria-label="Plus or minus">+/-</b><code>+/-</code></li>
+    <li><b aria-label="Ellipsis">...</b><code>...</code></li>
+  </ol></section>
+  <section class="alphabet"><h2>Mongolian Cyrillic and Latin</h2>
+    <p lang="mn">АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ<br>абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя</p>
+    <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz · 0123456789 · №12 · 8,500 ₮</p>
+  </section>
+  <footer><span>Picks Display · hovr.studio</span><span>Adapted from Geologica · SIL OFL 1.1</span></footer>
+</main>
+</html>

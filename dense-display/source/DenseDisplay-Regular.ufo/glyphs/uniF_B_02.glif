@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uniFB02" format="2">
+  <advance width="289"/>
+  <unicode hex="FB02"/>
+  <outline>
+    <contour>
+      <point x="266" y="0" type="line"/>
+      <point x="266" y="1037" type="line"/>
+      <point x="160" y="1037" type="line" smooth="yes"/>
+      <point x="111" y="1037"/>
+      <point x="86" y="1007" type="qcurve" smooth="yes"/>
+      <point x="58" y="976"/>
+      <point x="58" y="911" type="qcurve" smooth="yes"/>
+      <point x="58" y="817" type="line"/>
+      <point x="19" y="817" type="line"/>
+      <point x="19" y="745" type="line"/>
+      <point x="58" y="745" type="line"/>
+      <point x="58" y="0" type="line"/>
+      <point x="115" y="0" type="line"/>
+      <point x="115" y="745" type="line"/>
+      <point x="209" y="745" type="line"/>
+      <point x="209" y="0" type="line"/>
+    </contour>
+    <contour>
+      <point x="209" y="817" type="line"/>
+      <point x="115" y="817" type="line"/>
+      <point x="115" y="912" type="line" smooth="yes"/>
+      <point x="115" y="976"/>
+      <point x="166" y="976" type="qcurve" smooth="yes"/>
+      <point x="209" y="976" type="line"/>
+    </contour>
+  </outline>
+</glyph>

@@ -6,6 +6,8 @@ The text design starts with the rising bar of **e**. The shoulder in **n** build
 
 Twenty lowercase Latin letters have new outlines. Further drawings cover selected capitals, digits, punctuation, Cyrillic and shell prompt chevrons. The three drawing masters interpolate across 100–800 in both upright and italic.
 
+![Tethera Mono: Өгөгдөл in ExtraBold, the eight weights, and the construction of e](../illustrations/tethera-mono.png)
+
 [Download Tethera Mono 1.100](Tethera-Mono-1.100.zip?raw=true) · [Family specimen](Specimen.png) · [Compare both cuts at terminal sizes](Text-proof.png)
 
 ## Choosing files
