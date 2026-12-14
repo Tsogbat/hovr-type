@@ -8,10 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FONT = ROOT / "fonts/HovrNovelette-Regular.ttf"
 SIZE = (1560, 1910)
 MARGIN = 128
-PAPER = "#f4ecdc"
-INK = "#222023"
-MUTED = "#684b34"
-GOLD = "#936c43"
+PAPER = "#f8f2e6"
+INK = "#25243a"
+MUTED = "#625440"
+GOLD = "#9a7549"
 
 
 def typography(size):
@@ -50,22 +50,23 @@ class Specimen:
 
 
 def cover():
-    proof = Specimen("hovr.type    /    гар бичмэл", "Hovr Novelette Regular    /    0.900")
-    proof.set("Novelette", 469, 269, language="en")
-    proof.set("Гар бичмэл", 616, 132, color=MUTED)
-    proof.rule(725, width=2)
-    proof.set("Өглөөний цас", 945, 166)
-    proof.set("дэвтрийн захад", 1118, 161)
-    proof.set("чимээгүй хайлна.", 1289, 158)
-    proof.set("Чиний нэрийг бичээд цонхоо нээлээ.", 1433, 87)
-    proof.rule(1520)
-    proof.set("The first snow melted on the edge of the page.", 1642, 69, language="en")
-    proof.set("I wrote your name, then opened the window.", 1735, 66, language="en")
+    proof = Specimen("hovr.type    /    гар бичмэл", "Hovr Novelette Regular    /    Сорьц 0.910")
+    proof.set("Novelette", 454, 272, language="en")
+    proof.rule(563)
+    proof.set("Цонхны цаана", 817, 185)
+    proof.set("Шөнөжин цас оржээ.", 1011, 96)
+    proof.set("Өглөө цонхоо нээхэд гудамжинд", 1140, 81)
+    proof.set("ганц ч мөр байсангүй. Би чиний нэрийг", 1258, 81)
+    proof.set("бичээд, бэх хаттал цонхны дэргэд суулаа.", 1376, 81)
+    proof.rule(1477)
+    proof.set("Snow had fallen all night. In the morning", 1583, 60, language="en")
+    proof.set("the street held no footprints. I wrote your", 1667, 60, language="en")
+    proof.set("name and sat by the window until the ink dried.", 1751, 60, language="en")
     return proof.image
 
 
 def detail():
-    proof = Specimen("hovr.type    /    repertoire and connections", "Hovr Novelette Regular    /    0.900")
+    proof = Specimen("hovr.type    /    repertoire and connections", "Hovr Novelette Regular    /    0.910")
     proof.label("Монгол кирилл", 221)
     for line, y in zip(("А Б В Г Д Е Ё Ж З И Й К Л М Н О Ө", "П Р С Т У Ү Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
                         "а б в г д е ё ж з и й к л м н о ө", "п р с т у ү ф х ц ч ш щ ъ ы ь э ю я"),
@@ -78,8 +79,8 @@ def detail():
     proof.set("Écrit à Łódź · ơi người ở lại · Straße · Æ æ Œ œ Ŋ ŋ", 1040, 55, language="en")
     proof.rule(1092)
     proof.label("Word joins and ligatures", 1152)
-    proof.set("Өвлийн өгүүллэг · хүсэл мөрөөдөл", 1260, 88)
-    proof.set("an unfinished letter · official · offline", 1360, 81, language="en")
+    proof.set("Өвлийн өглөө · үүрийн гэгээнд", 1260, 88)
+    proof.set("An unfinished letter · tweed · coffee", 1360, 81, language="en")
     proof.set("Үүрийн өмнө", 1505, 105, feature_tags=("ss01",), limit=755)
     proof.label("ss01  long endings", 1495, x=1050)
     proof.rule(1564)

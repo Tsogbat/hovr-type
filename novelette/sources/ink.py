@@ -9,7 +9,7 @@ from shapely.geometry import Point, Polygon
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
-SLANT = 0.19
+SLANT = 0.25
 
 
 def mix(a, b, t):
@@ -33,11 +33,11 @@ def paths(source):
             a = points[-1]
             b, c, d = [(float(next(tokens)), float(next(tokens))) for _ in range(3)]
             length = sum(hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip((a, b, c), (b, c, d)))
-            steps = max(4, ceil(length / 11))
+            steps = max(4, ceil(length / 8))
             points.extend(cubic(a, b, c, d, i / steps) for i in range(1, steps + 1))
         elif command == "L":
             a, b = points[-1], (float(next(tokens)), float(next(tokens)))
-            steps = max(2, ceil(hypot(b[0] - a[0], b[1] - a[1]) / 11))
+            steps = max(2, ceil(hypot(b[0] - a[0], b[1] - a[1]) / 8))
             points.extend(mix(a, b, i / steps) for i in range(1, steps + 1))
         else:
             raise ValueError(f"Unexpected path token {command!r} in {source!r}")
@@ -45,25 +45,26 @@ def paths(source):
         yield points
 
 
-def ink(points, pressure, taper):
+def ink(points, pressure, taper, hairline):
     discs = []
     for i, (x, y) in enumerate(points):
         before = points[max(0, i - 1)]
         after = points[min(len(points) - 1, i + 1)]
         dx, dy = after[0] - before[0], after[1] - before[1]
         down = max(0, -dy / max(1, hypot(dx, dy)))
-        fullness = 0.9 + 0.1 * min(1, i / 8, (len(points) - 1 - i) / 8)
-        radius = (11.8 + 15.5 * down ** 0.86) * pressure * fullness
+        fullness = 0.88 + 0.12 * min(1, i / 7, (len(points) - 1 - i) / 7)
+        # Upstrokes carry the point of the nib. Pressure builds only as the hand pulls down.
+        radius = (9.15 if hairline else 8.45 + 13.65 * down ** 1.46) * pressure * fullness
         if taper:
-            radius *= min(1, 0.42 + (len(points) - 1 - i) / 11, 0.65 + i / 8)
-        discs.append(Point(x, y).buffer(radius, quad_segs=5))
+            radius *= min(1, 0.32 + (len(points) - 1 - i) / 10, 0.54 + i / 7)
+        discs.append(Point(x, y).buffer(radius, quad_segs=7))
     return unary_union([a.union(b).convex_hull for a, b in zip(discs, discs[1:])])
 
 
 @lru_cache(maxsize=None)
-def stroke(source, taper=False):
+def stroke(source, taper=False, hairline=False):
     pressure, path = (1.0, source) if source.startswith("M") else source.split(maxsplit=1)
-    return unary_union([ink(points, float(pressure), taper) for points in paths(path) if len(points) > 1])
+    return unary_union([ink(points, float(pressure), taper, hairline) for points in paths(path) if len(points) > 1])
 
 
 def transform(shape, scale_x=1, scale_y=1, dx=0, dy=0):

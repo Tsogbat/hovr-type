@@ -36,15 +36,19 @@ def rows(filename):
         yield [cell.strip() for cell in line.split("|")]
 
 
-def read_letters():
+def read_letters(filename):
     return {
         char: Letter(int(advance), anchor(entry), anchor(exit), unary_union([stroke(path) for path in paths]))
-        for char, advance, entry, exit, *paths in rows("letters.txt")
+        for char, advance, entry, exit, *paths in rows(filename)
     }
 
 
 def point_transform(p, sx, sy, x, y):
-    return None if p is None else (round(p[0] * sx + x), round(p[1] * sy + y))
+    if p is None:
+        return None
+    px, py, *direction = p
+    return (round(px * sx + x), round(py * sy + y),
+            *(round(length * scale) for length, scale in zip(direction, (sx, sy))))
 
 
 def shifted(glyph, sx=1, sy=1, x=0, y=0, advance=None):
@@ -56,7 +60,7 @@ def shifted(glyph, sx=1, sy=1, x=0, y=0, advance=None):
 
 
 def extended_letters():
-    letters = read_letters()
+    letters = read_letters("letters.txt")
 
     def add(char, base, *paths, advance=None, entry=None, exit=None):
         original = letters[base]
@@ -83,10 +87,10 @@ def extended_letters():
     add("ɨ", "i", "0.82 M42 233 C96 249 162 227 199 249")
     add("Ŀ", "L", "1.18 M427 314 L441 323", advance=539)
     add("ŀ", "l", "1.06 M225 262 L237 271", advance=304)
-    add("Ơ", "O", "0.82 M530 468 C579 464 599 504 600 552", advance=650)
-    add("ơ", "o", "0.81 M349 332 C385 340 403 384 401 421", advance=462)
-    add("Ư", "U", "0.82 M539 497 C587 503 613 552 617 598", advance=644)
-    add("ư", "u", "0.82 M346 349 C392 355 403 396 404 439", advance=495)
+    add("Ơ", "O", "0.92 M472 462 C510 459 546 495 545 545", advance=591)
+    add("ơ", "o", "0.93 M319 333 C356 336 373 381 370 413", advance=413)
+    add("Ư", "U", "0.94 M485 501 C530 494 563 541 561 582", advance=581)
+    add("ư", "u", "0.94 M302 350 C344 347 370 385 367 419", advance=442)
     add("Қ", "К", "M431 102 C464 88 462 32 430 -68")
     add("қ", "к", "M282 88 C310 77 315 18 278 -112")
     add("Ң", "Н", "M488 96 C519 70 507 20 479 -67")
@@ -121,8 +125,8 @@ def extended_letters():
         right = shifted(right, sx=0.80, x=round(left.advance - right.advance * 0.30))
         inks = [left.ink, right.ink]
         if left.exit and right.entry:
-            x, y = left.exit
-            rx, ry = right.entry
+            x, y, *_ = left.exit
+            rx, ry, *_ = right.entry
             inks.append(stroke(f"0.87 M{x} {y} C{x + 45} {y - 4} {rx - 37} {ry - 21} {rx} {ry}"))
         letters[char] = Letter(right.advance, left.entry, right.exit, unary_union(inks))
 
@@ -158,6 +162,13 @@ Polygon_EMPTY = unary_union([])
 MARKS = {int(code, 16): unary_union([stroke(path) for path in paths]) for code, *paths in rows("marks.txt")}
 SYMBOLS = read_symbols()
 LETTERS = extended_letters()
+REPEATS = read_letters("repeats.txt")
+REPEATS["о"] = REPEATS["o"]
+REPEATS["е"] = REPEATS["e"]
+UNCROSSED = {
+    char: replace(LETTERS[char], ink=stroke(paths[0]))
+    for char, _advance, _entry, _exit, *paths in rows("letters.txt") if char in "ft"
+}
 
 
 def add_symbol(char, width, *inks):
