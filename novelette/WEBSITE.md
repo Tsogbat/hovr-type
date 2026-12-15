@@ -2,7 +2,7 @@
 
 For the Claude session **HOVR digital art direction system**, which owns the hovr.type site in `~/hovr/Sources/hovr-sites/apps/type`.
 
-Refresh the existing Novelette proof at `/novelette/` and `/en/novelette/` from `~/hovr/Sources/hovr-type/novelette`. Use **Сорьц 0.950** and **Proof 0.950**. Keep the display name Novelette, menu family Hovr Novelette and Regular 400. hovr.type catalogue numbers use the form `hovr / NNN`. Keep any confirmed catalogue ID separate from the proof version and family name.
+Refresh the existing Novelette proof at `/novelette/` and `/en/novelette/` from `~/hovr/Sources/hovr-type/novelette`. Use **Сорьц 0.950** and **Proof 0.950**. Keep the display name Novelette, menu family Hovr Novelette and Regular 400. hovr.type catalogue numbers use the form `hovr / NNN`. Keep the assigned catalogue ID `hovr / 009` separate from the proof version and family name.
 
 | Asset | Source |
 | --- | --- |

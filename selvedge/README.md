@@ -1,5 +1,7 @@
 # Hovr Selvedge
 
+[hovr.type · hovr / 002](../README.md#catalogue)
+
 An original display serif by hovr.type for Latin and Mongolian Cyrillic. High-contrast strokes end in fine, lightly bracketed serifs, and the italic r has a short exit in both weights. Version 0.300.
 
 ![Hovr Selvedge in Regular, Italic, Bold and Bold Italic](../illustrations/selvedge.png)

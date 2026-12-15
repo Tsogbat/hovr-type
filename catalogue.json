@@ -1,0 +1,21 @@
+{
+  "brand": "hovr.type",
+  "families": [
+    {"id":"hovr / 001","name":"Toos","slug":"toos","status":"preview","source":"pixel/proofs/fonts/HovrToos-Regular.ttf"},
+    {"id":"hovr / 002","name":"Hovr Selvedge","slug":"selvedge","status":"released","source":"selvedge/fonts/HovrSelvedge-Regular.otf"},
+    {"id":"hovr / 003","name":"Tethera Mono","slug":"tethera-mono","status":"released","source":"tethera-mono/fonts/static/TetheraMono-Regular.ttf"},
+    {"id":"hovr / 004","name":"Dense Display","slug":"dense-display","status":"released","source":"dense-display/fonts/DenseDisplay-Regular.ttf"},
+    {"id":"hovr / 005","name":"Picks Display","slug":"picks-display","status":"released","source":"picks-display/release/Desktop/PicksDisplay-Regular.ttf"},
+    {"id":"hovr / 006","name":"Togloom","slug":"togloom","status":"preview","source":"pixel/proofs/fonts/HovrTogloom-Regular.ttf"},
+    {"id":"hovr / 007","name":"Ayan","slug":"ayan","status":"preview","source":"pixel/proofs/fonts/HovrAyan-Regular.ttf"},
+    {"id":"hovr / 008","name":"Khev","slug":"khev","status":"preview","source":"pixel/proofs/fonts/HovrKhev-Regular.ttf"},
+    {"id":"hovr / 009","name":"Hovr Novelette","slug":"novelette","status":"proof","source":"novelette/fonts/HovrNovelette-Regular.ttf"},
+    {"id":"hovr / 010","name":"Rekha","slug":"rekha","status":"proof","source":"rekha/fonts/Rekha-Regular.ttf"},
+    {"id":"hovr / 011","name":"Ritsa","slug":"ritsa","status":"proof","source":"ritsa/fonts/Ritsa-Regular.ttf"},
+    {"id":"hovr / 012","name":"Bichig","slug":"bichig","status":"proof","source":"bichig/fonts/Bichig-Regular.ttf"},
+    {"id":"hovr / 013","name":"Hovr Relay","slug":"relay","status":"proof","source":"relay/fonts/Relay-Regular.ttf"},
+    {"id":"hovr / 014","name":"Hovr Datum","slug":"datum","status":"proof","source":"datum/fonts/Datum-Regular.ttf"},
+    {"id":"hovr / 015","name":"Hovr Folio","slug":"folio","status":"proof","source":"folio/fonts/Folio-Regular.ttf"},
+    {"id":"hovr / 016","name":"Kitblock","slug":"kitblock","status":"proof","source":"kitblock/fonts/Kitblock-Regular.ttf"}
+  ]
+}

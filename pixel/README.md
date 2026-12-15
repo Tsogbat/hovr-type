@@ -8,12 +8,12 @@
 
 ![Toos specimen with Latin, Mongolian Cyrillic and vertical Mongolian lettering in Regular and Bold](proofs/toos-proof.png)
 
-| Typeface | Design | Specimen |
-| --- | --- | --- |
-| Toos | Broad counters and stepped shoulders, drawn around vertical Mongolian | [PDF](proofs/toos-specimens.pdf) · [Figures and symbols](proofs/toos-symbols.png) |
-| Togloom | Wide capitals and heavy figures for game titles and scoreboards | [PNG](proofs/togloom.png) |
-| Ayan | Condensed lettering for compact interfaces | [PNG](proofs/ayan.png) |
-| Khev | Proportional lettering for manuals, posters and headlines | [PNG](proofs/khev.png) |
+| Catalogue | Typeface | Design | Specimen |
+| --- | --- | --- | --- |
+| hovr / 001 | Toos | Broad counters and stepped shoulders, drawn around vertical Mongolian | [PDF](proofs/toos-specimens.pdf) · [Figures and symbols](proofs/toos-symbols.png) |
+| hovr / 006 | Togloom | Wide capitals and heavy figures for game titles and scoreboards | [PNG](proofs/togloom.png) |
+| hovr / 007 | Ayan | Condensed lettering for compact interfaces | [PNG](proofs/ayan.png) |
+| hovr / 008 | Khev | Proportional lettering for manuals, posters and headlines | [PNG](proofs/khev.png) |
 
 Each family ships five upright TTFs in Light (300), Regular (400), Medium (500), Bold (700) and Heavy (900). They share printable ASCII, the Mongolian Cyrillic alphabet, tabular Western and Mongolian digits, six Mongolian punctuation marks, and typography, currency, math, arrow and interface symbols.
 

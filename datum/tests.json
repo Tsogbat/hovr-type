@@ -1,0 +1,177 @@
+{
+  "family": "Hovr Datum",
+  "scriptCheck": "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмноөпрстуүфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~←↑→↓↔↕↖↗↘↙®©™₮$€£¥&*@%#∞≈≥≤±÷×−≠№‰…•¶§‡†°¼½¾$¢€£¥₽₩₹™²³√∫∑∆∏π•◊○●□■△▲▶★♥“”„«»‘’–—ﬀﬁﬂﬃﬄﬆ",
+  "liga": [
+    "ff",
+    "fi",
+    "fl",
+    "ffi",
+    "ffl"
+  ],
+  "dlig": [
+    "st",
+    "ct",
+    "ft",
+    "tt",
+    "fj",
+    "fb",
+    "fh",
+    "fk",
+    "Th",
+    "OO",
+    "oo",
+    "ОО",
+    "оо",
+    "ӨӨ",
+    "өө",
+    "ҮҮ",
+    "үү",
+    "ТТ"
+  ],
+  "cuts": [
+    {
+      "file": "Datum-Thin.ttf",
+      "sha256": "cabfd71036c74fe467e2469ab56c59390892a093b64b653b925f3fd4a80a3710",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 100,
+      "italic": false
+    },
+    {
+      "file": "Datum-ThinItalic.ttf",
+      "sha256": "dff256a56a255e070b251e2bb3b2d819fec176d7a97d870a60efc2642d4a54f0",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 100,
+      "italic": true
+    },
+    {
+      "file": "Datum-ExtraLight.ttf",
+      "sha256": "e5fdc4fddf363d73c066a1592af5efbee74aacd44d8a6201003d37dbaf2461a6",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 200,
+      "italic": false
+    },
+    {
+      "file": "Datum-ExtraLightItalic.ttf",
+      "sha256": "047f1e4ba8cd1766132bde4d58b9327acbf0d76f63a9f8e9ed21e9a916584c27",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 200,
+      "italic": true
+    },
+    {
+      "file": "Datum-Light.ttf",
+      "sha256": "023ca183dc2cc2256ed93af740c24affaf77f86e46d25da681d3b10e630b559e",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 300,
+      "italic": false
+    },
+    {
+      "file": "Datum-LightItalic.ttf",
+      "sha256": "375e7a26f8aa2553381a9803629cc4fabc6a704879c45ec3221cb38a14c077e5",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 300,
+      "italic": true
+    },
+    {
+      "file": "Datum-Regular.ttf",
+      "sha256": "a4bfe842fd97d1a0b92a189fde7c426953fd9c120b5ec463b9e8d9854060ee7b",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 400,
+      "italic": false
+    },
+    {
+      "file": "Datum-Italic.ttf",
+      "sha256": "a9b68b377dc9b87a6daf8082255ba4536b6012692528c1652edddb320e9c011f",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 400,
+      "italic": true
+    },
+    {
+      "file": "Datum-Medium.ttf",
+      "sha256": "32cc7b91c2d3fda406925c285b8bfd9ce5db55aaec4f6d21d387ef5859da8504",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 500,
+      "italic": false
+    },
+    {
+      "file": "Datum-MediumItalic.ttf",
+      "sha256": "0dc1f3cde4ab0005695e19e20381fdfab72345f51193e37709e32951a3b6edf6",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 500,
+      "italic": true
+    },
+    {
+      "file": "Datum-SemiBold.ttf",
+      "sha256": "6b673eaa4b1149679b70e2d092730dea30b348c964686ed2c92a2ed106f7eaf8",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 600,
+      "italic": false
+    },
+    {
+      "file": "Datum-SemiBoldItalic.ttf",
+      "sha256": "4b685be92be714922e7c11a86ede94c74fe649fc0997247720d4833ed6b8f067",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 600,
+      "italic": true
+    },
+    {
+      "file": "Datum-Bold.ttf",
+      "sha256": "05b0718b67dbd5c6b997cdbf7be5372ead29b3dde77170e3bbdbc84ad0ae29ff",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 700,
+      "italic": false
+    },
+    {
+      "file": "Datum-BoldItalic.ttf",
+      "sha256": "c23a9faecd3b4280e1c9fef71025ec85cd7ff75cd73617ff4ba7e4daf979b0c4",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 700,
+      "italic": true
+    },
+    {
+      "file": "Datum-ExtraBold.ttf",
+      "sha256": "ba959d7b3febb61c561dcc32e7bed8a298d7862c2ae74a43dff8d1fb1fde9467",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 800,
+      "italic": false
+    },
+    {
+      "file": "Datum-ExtraBoldItalic.ttf",
+      "sha256": "5bed34cdf5604223a4eee51e72bbf8b36dc3e115de6c0626872cadda601e2361",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 800,
+      "italic": true
+    },
+    {
+      "file": "Datum-Black.ttf",
+      "sha256": "0fd4b72bb3a5872159135c242cdba1dd61b605c490259e7408bdaeb3d2f6c30d",
+      "glyphs": 2956,
+      "codepoints": 2855,
+      "weight": 900,
+      "italic": false
+    },
+    {
+      "file": "Datum-BlackItalic.ttf",
+      "sha256": "5e9e32feee26fafbb8925e24d7b7b76e737ede18397a14e43923f5ba89401026",
+      "glyphs": 2920,
+      "codepoints": 2819,
+      "weight": 900,
+      "italic": true
+    }
+  ]
+}

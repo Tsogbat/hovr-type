@@ -1,0 +1,104 @@
+{
+  "status": "Private proof, fluent review outstanding",
+  "files": [
+    {
+      "file": "Bichig-Black.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-Bold.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-ExtraBold.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-ExtraLight.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-Light.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-Medium.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-Regular.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-SemiBold.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig-Thin.ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig[wght].ttf",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    },
+    {
+      "file": "Bichig[wght].woff2",
+      "shaping_samples": 2503,
+      "distinct_joins": 2188,
+      "redrawn_components_checked": 277,
+      "ligature_outputs": 1548,
+      "characters": 272,
+      "glyphs": 3283
+    }
+  ]
+}

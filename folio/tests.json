@@ -1,0 +1,177 @@
+{
+  "family": "Hovr Folio",
+  "scriptCheck": "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмноөпрстуүфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~←↑→↓↔↕↖↗↘↙®©™₮$€£¥&*@%#∞≈≥≤±÷×−≠№‰…•¶§‡†°¼½¾$¢€£¥₽₩₹™²³√∫∑∆∏π•◊○●□■△▲▶★♥“”„«»‘’–—ﬀﬁﬂﬃﬄﬆ",
+  "liga": [
+    "ff",
+    "fi",
+    "fl",
+    "ffi",
+    "ffl"
+  ],
+  "dlig": [
+    "st",
+    "ct",
+    "ft",
+    "tt",
+    "fj",
+    "fb",
+    "fh",
+    "fk",
+    "Th",
+    "OO",
+    "oo",
+    "ОО",
+    "оо",
+    "ӨӨ",
+    "өө",
+    "ҮҮ",
+    "үү",
+    "ТТ"
+  ],
+  "cuts": [
+    {
+      "file": "Folio-Thin.ttf",
+      "sha256": "116c65000df8d03101a24ae3bdf012cb3710fd13bb49042627e283bed6d5a33a",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 100,
+      "italic": false
+    },
+    {
+      "file": "Folio-ThinItalic.ttf",
+      "sha256": "3688e305f567289c4cfaa35ba68ec78bb48fd568bf54775ddadd7e86a7cd43bb",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 100,
+      "italic": true
+    },
+    {
+      "file": "Folio-ExtraLight.ttf",
+      "sha256": "8e0e9e9c51746f128e6912456e9b68e01240f085126e1e67bde65b026f9ed17a",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 200,
+      "italic": false
+    },
+    {
+      "file": "Folio-ExtraLightItalic.ttf",
+      "sha256": "dbd167206c3f1645ca07a5e066b7acbd91344fd2a4531b15296a8b1a2314f3a8",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 200,
+      "italic": true
+    },
+    {
+      "file": "Folio-Light.ttf",
+      "sha256": "45c1033374293b70b40f9646ae13c263a54083b9ecea7d6643ed834c84f1b836",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 300,
+      "italic": false
+    },
+    {
+      "file": "Folio-LightItalic.ttf",
+      "sha256": "c019e71f053eec44823b22ecfe0e57091fe55df513e7a01c9b2b0e548c9b525b",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 300,
+      "italic": true
+    },
+    {
+      "file": "Folio-Regular.ttf",
+      "sha256": "58bb6a09ca7d4465e1249afa877f4867ac5926304d11fe4e6139f6c4a9a5617f",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 400,
+      "italic": false
+    },
+    {
+      "file": "Folio-Italic.ttf",
+      "sha256": "e35ce11c1d62a3547f13ef08f17c23706ac773adf2ca43d5cc416b5ff17c69ef",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 400,
+      "italic": true
+    },
+    {
+      "file": "Folio-Medium.ttf",
+      "sha256": "14b95a0fb51b1ca984c86e8bf2a52fc401fb0d7d62c790538d07d568c5a2d812",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 500,
+      "italic": false
+    },
+    {
+      "file": "Folio-MediumItalic.ttf",
+      "sha256": "fda010fa8ed848a2fe7003a3eb5e74352ea07b4d4d999f00ce657129cdd2c5eb",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 500,
+      "italic": true
+    },
+    {
+      "file": "Folio-SemiBold.ttf",
+      "sha256": "6a77042201394d2a4c294002d32d2a0e296f124b47d34f44dcff5865579fda7c",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 600,
+      "italic": false
+    },
+    {
+      "file": "Folio-SemiBoldItalic.ttf",
+      "sha256": "c254f5cae11a12e9b5a5afa202816d2c16406a46b9ecc28c43069d2f42c6790a",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 600,
+      "italic": true
+    },
+    {
+      "file": "Folio-Bold.ttf",
+      "sha256": "3e25ef3a0b1b996bcc47ccedb41f30c5821aa9c3ef691cd44c7318da33b99b12",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 700,
+      "italic": false
+    },
+    {
+      "file": "Folio-BoldItalic.ttf",
+      "sha256": "f10b0a2aca804a2e286ad1db1e05cf7aca5dc0dec4659404708c04f56f42fe65",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 700,
+      "italic": true
+    },
+    {
+      "file": "Folio-ExtraBold.ttf",
+      "sha256": "58f4b037fffc4b14787c3937730cfabc8a1d755df72753962ce005da07d6f005",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 800,
+      "italic": false
+    },
+    {
+      "file": "Folio-ExtraBoldItalic.ttf",
+      "sha256": "6b5aad0326ca2ac7667d1c228df9f4c8dd2b6faa7a546ac5bdc43a101f13aa8b",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 800,
+      "italic": true
+    },
+    {
+      "file": "Folio-Black.ttf",
+      "sha256": "0054ad46d15dcb2d08ab54b1f576bbf9905b837913dc42f4e9f546ab4cc959f9",
+      "glyphs": 3305,
+      "codepoints": 2871,
+      "weight": 900,
+      "italic": false
+    },
+    {
+      "file": "Folio-BlackItalic.ttf",
+      "sha256": "1aba9f0b06adac0fd395a1487f18916ed9f6a1fe7c31e840deda51a5b989937b",
+      "glyphs": 3317,
+      "codepoints": 2871,
+      "weight": 900,
+      "italic": true
+    }
+  ]
+}

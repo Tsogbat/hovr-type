@@ -1,0 +1,6 @@
+fonttools[woff]>=4.55
+Pillow>=11
+numpy>=1.26
+uharfbuzz>=0.47
+reportlab>=4.0
+scipy>=1.13

@@ -1,5 +1,7 @@
 # Picks Display
 
+[hovr.type · hovr / 005](../README.md#catalogue)
+
 A display family made for Picks, adapted from Geologica 1.010 by Sindre Bremnes and Frode Helland. Map labels are set in Bold and scores in Black. Version 1.100.
 
 ![Picks Display from Regular to Black with its italics](../illustrations/picks-display.png)

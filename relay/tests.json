@@ -1,0 +1,177 @@
+{
+  "family": "Hovr Relay",
+  "scriptCheck": "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмноөпрстуүфхцчшщъыьэюяabcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~←↑→↓↔↕↖↗↘↙®©™₮$€£¥&*@%#∞≈≥≤±÷×−≠№‰…•¶§‡†°¼½¾$¢€£¥₽₩₹™²³√∫∑∆∏π•◊○●□■△▲▶★♥“”„«»‘’–—ﬀﬁﬂﬃﬄﬆ",
+  "liga": [
+    "ff",
+    "fi",
+    "fl",
+    "ffi",
+    "ffl"
+  ],
+  "dlig": [
+    "st",
+    "ct",
+    "ft",
+    "tt",
+    "fj",
+    "fb",
+    "fh",
+    "fk",
+    "Th",
+    "OO",
+    "oo",
+    "ОО",
+    "оо",
+    "ӨӨ",
+    "өө",
+    "ҮҮ",
+    "үү",
+    "ТТ"
+  ],
+  "cuts": [
+    {
+      "file": "Relay-Thin.ttf",
+      "sha256": "fd12541118a400e4019f16c9d405ef610d6b9fd7582f16270f1f2869067a4a6e",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 100,
+      "italic": false
+    },
+    {
+      "file": "Relay-ThinItalic.ttf",
+      "sha256": "53d2d6c217cf8a76b52d13a2a55c1e16f1b99aff79a618771deae895ed613fff",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 100,
+      "italic": true
+    },
+    {
+      "file": "Relay-ExtraLight.ttf",
+      "sha256": "9466f8e33e35ce291c211670ac35e2892e4f09a7b9995516106ba09a8408ad34",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 200,
+      "italic": false
+    },
+    {
+      "file": "Relay-ExtraLightItalic.ttf",
+      "sha256": "f606915ff3a915370ae6782814cebb93a4d71620a854ff096e7386c4930a0984",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 200,
+      "italic": true
+    },
+    {
+      "file": "Relay-Light.ttf",
+      "sha256": "11233823c9718c61b4228047e108b3732c98717c4811bdccff5a3dc92c4d7798",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 300,
+      "italic": false
+    },
+    {
+      "file": "Relay-LightItalic.ttf",
+      "sha256": "486d96c124b763b1762b1e41f4212067afdb03ae8d0fb54302b3c615b35ec294",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 300,
+      "italic": true
+    },
+    {
+      "file": "Relay-Regular.ttf",
+      "sha256": "78de85a9507be98ae6faaef36eb8ae9e9a0dd99ad63bcca80e0e256a57b5027b",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 400,
+      "italic": false
+    },
+    {
+      "file": "Relay-Italic.ttf",
+      "sha256": "f4e1df8b64efc28ea678f25a61af82508debf4178118cf6508ccbfed31a78d7c",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 400,
+      "italic": true
+    },
+    {
+      "file": "Relay-Medium.ttf",
+      "sha256": "f8394cc6aea4f1c6355eb1d551f9a0ae6ed5e90f0eed47953e755202a158f357",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 500,
+      "italic": false
+    },
+    {
+      "file": "Relay-MediumItalic.ttf",
+      "sha256": "b9c6aa649db2d5c165753eeb056f59c29c393471f8f08b325d484ad9b02eb3d6",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 500,
+      "italic": true
+    },
+    {
+      "file": "Relay-SemiBold.ttf",
+      "sha256": "92808fe3275db2843d78bd1811a03a61988b1172643ff174ccaab5c3585c5ea2",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 600,
+      "italic": false
+    },
+    {
+      "file": "Relay-SemiBoldItalic.ttf",
+      "sha256": "149f888e1e80a29ccb7177a3485bc67a324c8cd62770ee33db58a636e6aa72b4",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 600,
+      "italic": true
+    },
+    {
+      "file": "Relay-Bold.ttf",
+      "sha256": "4e9504ba505f1a55fdec0d1b0d945d5a2681812cdac320bd2c837fc41f1fbffd",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 700,
+      "italic": false
+    },
+    {
+      "file": "Relay-BoldItalic.ttf",
+      "sha256": "8ebbc40700d253531d98f39a0a66d5c64df6613241d77fe7ffbd9c8e092c8070",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 700,
+      "italic": true
+    },
+    {
+      "file": "Relay-ExtraBold.ttf",
+      "sha256": "6f8b275935a8be3a796e62565708b65838ed14a653949a30fc7f11769cda33d0",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 800,
+      "italic": false
+    },
+    {
+      "file": "Relay-ExtraBoldItalic.ttf",
+      "sha256": "4388890fe1ae11f8c3a30421d632c07c138718be33287434aee7d008348e785f",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 800,
+      "italic": true
+    },
+    {
+      "file": "Relay-Black.ttf",
+      "sha256": "59ef22134dca52989d2b5276f7d932827b67d35f7de0c4f8cf5857707b716d7c",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 900,
+      "italic": false
+    },
+    {
+      "file": "Relay-BlackItalic.ttf",
+      "sha256": "06dbe872e7cc803240362945e3fea1a16cc56a34038a31f25eed6483b42049ec",
+      "glyphs": 1362,
+      "codepoints": 946,
+      "weight": 900,
+      "italic": true
+    }
+  ]
+}

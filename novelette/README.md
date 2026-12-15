@@ -1,5 +1,7 @@
 # Hovr Novelette
 
+[hovr.type · hovr / 009](../README.md#catalogue)
+
 ![Novelette specimen with a Mongolian opening and its English translation, set in Hovr Novelette Regular](proof/Novelette-specimen.webp)
 
 Novelette is a connected manuscript hand drawn around Mongolian Cyrillic. An angled quill gives the downstrokes weight and leaves a fine hairline as the hand rises into the next letter. The compact lowercase leaves room for tall loops and long returns below the line. The middle stroke of Ө arcs into the bowl, dips and rises on the right. In ө and өө it continues into the next letter. Ү has open arms that meet in a single stem. Lowercase ү descends in a long straight pull, while у loops back beneath the line. The Latin shares the slant and stroke weight of the Cyrillic.
@@ -45,4 +47,4 @@ Cyrillic handwriting conventions were checked against the [Mongolian school writ
 
 The compact proportions and looped strokes take cues from [Hand D in *Sir Thomas More*, attributed to Shakespeare](https://shakespearedocumented.folger.edu/resource/document/shakespeares-handwriting-hand-d-booke-sir-thomas-more). The third page sets the first two lines of Shakespeare’s Sonnet 18 with `hist` enabled. The other prose and the letterforms are original.
 
-Version 0.950 is a private proof pending review by a fluent Mongolian reader.
+Version 0.950 is a design proof pending review by a fluent Mongolian reader.

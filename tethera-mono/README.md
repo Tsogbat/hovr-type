@@ -1,5 +1,7 @@
 # Tethera Mono
 
+[hovr.type · hovr / 003](../README.md#catalogue)
+
 A fixed-pitch typeface by hovr.type for Tethera Terminal. Version 1.100 adapts JetBrains Mono 2.304 by Philipp Nurullin and Konstantin Bulenkov. The fixed 600-unit advance, coding ligatures, language coverage and character variants come from the upstream family.
 
 The text design starts with the rising bar of **e**. The shoulder in **n** builds up slowly and levels off near the right stem. **h**, **m** and **u** repeat that movement. Round letters use a broad curve at the upper left and a tighter turn at the upper right. That construction carries through **o**, **0** and Mongolian **Өө**. Upright **a** has two storeys, while its italic has one. The slash in **0**, horizontal flag on **i** and angled flag on **1** distinguish common identifiers.

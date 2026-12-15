@@ -1,5 +1,7 @@
 # Dense Display
 
+[hovr.type · hovr / 004](../README.md#catalogue)
+
 A condensed display family by hovr.type for headlines in Latin and Mongolian Cyrillic. The capitals stand tall and narrow, so a long Mongolian line still fits one measure. Version 0.700.
 
 ![Dense Display in its four weights and italics](../illustrations/dense-display.png)
