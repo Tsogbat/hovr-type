@@ -2,18 +2,22 @@
 
 For the Claude session **HOVR digital art direction system**, which owns the hovr.type site in `~/hovr/Sources/hovr-sites/apps/type`.
 
-Add Novelette to the local Type site as a family proof, with the same family navigation and specimen sections as the other families. Use `novelette` as the slug, `Hovr Novelette` for the font family, `Novelette` as the display name in both languages. It is version 0.930, Regular 400, with Mongolian Cyrillic and Latin coverage. The font source repository is `~/hovr/Sources/hovr-type/novelette`.
+Refresh the existing Novelette proof at `/novelette/` and `/en/novelette/` from `~/hovr/Sources/hovr-type/novelette`. Use **Сорьц 0.940** and **Proof 0.940**. Keep the display name Novelette, menu family Hovr Novelette and Regular 400. hovr.type catalogue numbers use the form `hovr / NNN`. Keep any confirmed catalogue ID separate from the proof version and family name.
 
 | Asset | Source |
 | --- | --- |
 | Browser font | `fonts/HovrNovelette-Regular.woff2` |
+| Download | `Hovr-Novelette-0.940-proof.zip` (TTF and OFL) |
 | Desktop font | `fonts/HovrNovelette-Regular.ttf` |
 | Main specimen | `proof/Novelette-specimen.webp` (1560 × 1910) |
+| Mongolian manuscript | `proof/Novelette-mongolian.webp` (1560 × 1910) |
 | English manuscript | `proof/Novelette-manuscript.webp` (1560 × 1910) |
 | Character and join proof | `proof/Novelette-characters.webp` (1560 × 1910) |
-| Three-page print specimen | `proof/Novelette-specimen.pdf` |
+| Four-page print specimen | `proof/Novelette-specimen.pdf` |
 | Licence | `OFL.txt` (SIL OFL 1.1) |
 
-Suggested live lines are `Цонхны цаана` and `An unfinished letter`. For longer Mongolian text, use `Шөнөжин цас оржээ. Өглөө цонхоо нээхэд гудамжинд ганц ч мөр байсангүй.` In the tester, use `Өвлийн өглөө · үүрийн гэгээнд` and `An unfinished letter · tweed · coffee` to show doubled-letter alternates and default ligatures. This revision replaces the 0.920 files under the same filenames. Refresh both font files and the three proof images together. The comparison sheet is for internal review.
+Refresh the font, label subset, HarfBuzz-shaped cast, download filename and byte count, all four proof images and the PDF together. The comparison sheet is for internal review. Keep the family private pending review by a fluent Mongolian reader.
 
-Set the Regular font with `font-style: normal` and zero letter spacing. The 38.5° lean is built into the font. Allow room for overhangs at both edges of the line and check the long descenders on `Journey` and `шувууд` for clipping. Keep `calt` and `liga` on in browser text. Enable `ss01` on the Novelette title to match the cover. The Sonnet 18 excerpt uses `hist` for the long ſ in “summer’s”. Leave both options off for normal body copy. When extracting outlines of whole words for the cast, shape with HarfBuzz before extracting glyph paths and advances. The ink joins depend on contextual substitutions, so a renderer that reads only the character map loses them. Compare the result against the supplied live-text proofs. Use local assets and keep the proof private pending review by a fluent Mongolian reader.
+For the main title, use `font-feature-settings: "swsh" 1, "ss01" 1` to match the cover. Try `Өглөө`, `Үүрийн гэгээ` and `Монгол` for the flourished capitals. The new Cyrillic forms distinguish Ү from Ч and keep the second strokes of өө, үү and уу distinct. The first lines of Sonnet 18 use `hist` for the long ſ.
+
+Use `font-style: normal` and zero letter spacing. The font already leans 45.1° from vertical. Leave contextual alternates and standard ligatures on and extra flourishes off in running text. Check the returns in `Нүүдлийн шувууд` and `Journey` for clipping. Use local files for both routes.

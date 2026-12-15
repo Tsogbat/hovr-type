@@ -16,7 +16,7 @@ from shapely.geometry import Polygon, box
 
 from build import DOUBLES, HIGH, LIGATURES, LOW, OVERHANG, glyph_name, high_exit
 from ink import SLANT
-from repertoire import LETTERS, MONGOLIAN
+from repertoire import INITIALS, LETTERS, MONGOLIAN
 
 ROOT = Path(__file__).resolve().parents[1]
 DESKTOP = ROOT / "fonts/HovrNovelette-Regular.ttf"
@@ -117,6 +117,21 @@ def verify_pairs(alphabet, glyphs):
     return count, len(seen)
 
 
+def verify_initials(glyphs):
+    words = [c + ("ан" if c in MONGOLIAN else "an") for c in INITIALS]
+    normal = shape(words)
+    ornate = shape(words, "swsh=1,ss01=1")
+    for word, plain, swash in zip(words, normal, ornate, strict=True):
+        first = swash[0]["g"]
+        assert first == plain[0]["g"] + ".flourish", word
+        assert swash[0]["ax"] == plain[0]["ax"], word
+        assert swash[-1]["g"].endswith(".swshlow"), word
+        pen = ProofPen(glyphs)
+        glyphs[first].draw(pen)
+        pieces = getattr(pen.shape, "geoms", [pen.shape])
+        assert sum(piece.area > 55 for piece in pieces) == 1, (word, "detached flourish")
+
+
 def verify():
     desktop, web = TTFont(DESKTOP), TTFont(WEB)
     cmap = desktop.getBestCmap()
@@ -135,6 +150,7 @@ def verify():
                 set(range(0x1E00, 0x1F00)) | set(map(ord, MONGOLIAN + MN + "№₮₸€₽₴→—„“…")))
     assert required <= set(cmap), required - set(cmap)
     glyphs = desktop.getGlyphSet()
+    verify_initials(glyphs)
     pairs, contexts = map(sum, zip(verify_pairs(MN, glyphs), verify_pairs(LATIN, glyphs)))
     prose, ligature_latin, ligature_mn, zwnj, zwj, ligature_mark = shape([
         "Өглөөний үүл", "office offline letter still", "ст пр лл тт", "a\u200cb", "a\u200db", "fi\u030f",
@@ -161,7 +177,7 @@ def verify():
     assert names(shape(["тт"], "ss02=1")[0])[0].endswith(".bar")
     assert names(shape(["1/2 2/3 1/10"], "frac=1")[0]) == ["onehalf", "space", "twothirds", "space", "uni2152"]
     assert names(shape(["office"], "calt=0,liga=0")[0]) == list("office")
-    print(f"{len(cmap)} mapped characters. {pairs} letter pairs and {contexts} contextual joins checked. "
+    print(f"{len(cmap)} mapped characters. {pairs} pairs, {contexts} contextual joins and {len(INITIALS)} swash capitals checked. "
           "Desktop and web OpenType tables match.")
 
 

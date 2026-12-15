@@ -3,6 +3,7 @@
 import argparse
 from math import atan, degrees
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from fontTools.agl import UV2AGL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -11,13 +12,14 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from shapely.ops import unary_union
 
 from ink import SLANT, draw, hand, pen_height, sheared, stroke, transform
-from repertoire import FRACTIONS, JOINED_J, LETTERS, MARKS, REPEATS, SYMBOLS, UNCROSSED, accent_recipes
+from repertoire import (FRACTIONS, INITIALS, JOINED_J, LETTERS, MARKS, REPEATS, SYMBOLS, UNCROSSED,
+                        accent_recipes, shifted)
 
 FAMILY = "Hovr Novelette"
-VERSION = "0.930"
+VERSION = "0.940"
 ROOT = Path(__file__).resolve().parents[1]
 LOW, HIGH = 41, 162
-OVERHANG = 119
+OVERHANG = 145
 FORMS = ("", "init", "med", "medhigh", "fina", "finahigh", "swsh", "swshlow", "swshhigh")
 LIGATURES = ("ffi", "ffl", "ff", "fi", "fl", "tt", "ll", "ст", "пр", "лл", "тт")
 DOUBLES = "aаoоөүуeеэnн"
@@ -50,11 +52,11 @@ def inlet(anchor, level):
     dx, dy = direction or (24, 28)
     if level is None:
         start_y = max(41, y - 114)
-        return stroke(f"M-54 {start_y} C3 {start_y - 9} {x - dx} {y - dy} {x + 3} {y + 4}",
+        return stroke(f"M-85 {start_y} C-18 {start_y - 12} {x - dx} {y - dy} {x + 3} {y + 4}",
                       taper=True, hairline=True)
     if level == HIGH:
-        return stroke(f"M-{OVERHANG + 9} {level} C-10 {level} 18 {y} {x + 5} {y}", hairline=True)
-    return stroke(f"M-{OVERHANG + 12} {level - 1} C-51 {level + 14} {x - dx} {y - dy} {x + 3} {y + 2}",
+        return stroke(f"M-{OVERHANG + 14} {level} C-10 {level} 18 {y} {x + 5} {y}", hairline=True)
+    return stroke(f"M-{OVERHANG + 16} {level - 1} C-75 {level + 13} {x - dx} {y - dy} {x + 3} {y + 2}",
                   hairline=True)
 
 
@@ -74,13 +76,16 @@ def outlet(anchor, advance, form, char, capital, high):
         elif char in "gjpqyzfдзуфрүцщ":
             tail = f"{lead} {x + 170} {y + 151} {x + 281} {y + 110}"
         elif char in "eеcсэ":
-            tail = (f"{lead} {x + 286} 86 {x + 202} -29 "
-                    f"C{x + 104} -163 {x - 465} -36 {x - 808} -215")
+            tail = (f"{lead} {x + 370} 133 {x + 271} -47 "
+                    f"C{x + 147} -272 {x - 747} 28 {x - 1090} -295")
         elif char in "аaинuшnmпт":
             tail = (f"{lead} {x + 236} 218 {x + 258} 134 "
                     f"C{x + 286} 25 {x - 38} -149 {x - 377} -126 "
                     f"C{x - 528} -116 {x - 464} -37 {x - 339} -71")
-        elif char in "bhlквльъы":
+        elif char in "лкж":
+            tail = (f"{lead} {x + 304} 72 {x + 237} -73 "
+                    f"C{x + 173} -211 {x - 155} -98 {x - 327} -164")
+        elif char in "bhlвьъы":
             tail = (f"{lead} {x + 235} -97 {x + 128} -156 "
                     f"C{x + 70} -188 {x - 44} -156 {x - 117} -113")
         else:
@@ -89,12 +94,12 @@ def outlet(anchor, advance, form, char, capital, high):
     if capital:
         return None, advance
     if high:
-        path = f"M{x - 4} {y} C{x + 22} {y + 6} {advance - 3} {y + 5} {advance + 23} {y + 27}"
+        path = f"M{x - 4} {y} C{x + 22} {y + 6} {advance + 42} {y - 20} {advance + 109} {y + 43}"
     elif char in "eganлпрмнедаг":
-        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance + 31} {y + 2} {advance + 92} {y + 48}"
+        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance + 68} {y - 28} {advance + 168} {y + 75}"
     else:
-        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance - 8} {y + 8} {advance + 29} {y + 50}"
-    return stroke(path, taper=True, hairline=True), advance + (63 if form else 14)
+        path = f"M{x - 4} {y} C{x + dx} {y + dy} {advance + 32} {y - 5} {advance + 91} {y + 64}"
+    return stroke(path, taper=True, hairline=True), advance + (94 if form else 24)
 
 
 # Short, tall and receding strokes of the quill. The baseline changes through
@@ -119,7 +124,17 @@ def movement(char, form, letter):
     return slant, lift, height
 
 
+def body_width(char):
+    # Keep the small counters open where a crossbar divides the bowl.
+    if char in "өӨэЭюЮьъыфФжЖ":
+        return 0.89
+    return 0.85 if char.isupper() else 0.80
+
+
 def layout_ink(letter, form, char):
+    # Narrow only the body. The length of the joining hairline is independent.
+    scale = body_width(char)
+    letter = shifted(letter, sx=scale)
     advance = letter.advance
     if letter.entry:
         slant, lift, height = movement(char, form, letter)
@@ -133,6 +148,7 @@ def layout_ink(letter, form, char):
             ink = JOINED_J
             if char != "ȷ":
                 ink = ink.union(stroke("1.31 M129 491 L141 478"))
+            ink = transform(ink, scale_x=scale)
         body = hand(ink, slant, lift, height)
         entry, end = place(letter.entry), place(letter.exit)
         level = {"medhigh": HIGH, "finahigh": HIGH, "swshhigh": HIGH,
@@ -200,6 +216,7 @@ def available_forms(letter):
 
 
 def base_anchors(char, letter, form):
+    letter = shifted(letter, sx=body_width(char))
     x_min, y_min, x_max, y_max = letter.ink.bounds
     x = round((x_min + x_max) / 2)
     if letter.entry:
@@ -240,9 +257,20 @@ def draw_letters(font):
             font.layouts[glyph] = shape, advance
             font.anchors[glyph] = base_anchors(char, letter, form)
             if char in BARS:
-                bar = stroke("0.89 M102 395 C223 429 378 389 512 416")
+                bar = stroke("0.89 M62 343 C171 376 316 337 424 365")
                 font.outline(f"{glyph}.bar", shape.union(bar), advance)
-                font.anchors[f"{glyph}.bar"] = ((305, 440), font.anchors[name][1])
+                font.anchors[f"{glyph}.bar"] = ((245, 390), font.anchors[glyph][1])
+
+    # Apply flourishes after narrowing the capital so the pen reaches out
+    # over the following letters. Keep its existing exit stroke and advance.
+    for char, flourish in INITIALS.items():
+        base = form_name(glyph_name(char), "init")
+        shape, advance = font.layouts[base]
+        dy = (HIGH if high_exit(LETTERS[char]) else LOW) - LETTERS[char].exit[1]
+        ink = shape.union(transform(flourish, dy=dy))
+        font.outline(base + ".flourish", ink, advance)
+        top, bottom = font.anchors[base]
+        font.anchors[base + ".flourish"] = (top[0], round(ink.bounds[3])), bottom
 
     for char, letter in REPEATS.items():
         name = glyph_name(char)
@@ -270,9 +298,9 @@ def draw_letters(font):
                 top_side = top_mark(mark)
                 x, y = top if top_side else bottom
                 if mark == 0x328:
-                    x = round(LETTERS[direct_base].advance * 0.63)
+                    x = round(LETTERS[direct_base].advance * body_width(direct_base) * 0.63)
                 if mark == 0x31B:
-                    x, y = round(LETTERS[direct_base].advance * 0.75), y - 157
+                    x, y = round(LETTERS[direct_base].advance * body_width(direct_base) * 0.75), y - 157
                 accents.append((glyph_name(chr(mark)), *anchor_at(x, y)))
                 if top_side:
                     top = (origin_top[0], y + mark_step(mark))
@@ -374,7 +402,7 @@ def letter_features(font, letters):
             shape, width = font.layouts[name]
             cut = name + ".bar"
             x = width - (347 if name.endswith(".swsh") else 119)
-            bar = stroke(f"0.89 M105 398 C345 450 {x - 218} 385 {x} 423")
+            bar = stroke(f"0.89 M65 351 C315 389 {x - 218} 330 {x} 372")
             font.outline(cut, shape.union(bar), width)
             barred_ligatures.append((name, cut))
     for name, cut in barred_ligatures:
@@ -389,6 +417,8 @@ def letter_features(font, letters):
             swashes.append(f"sub {form_name(glyph, form)} by {form_name(glyph, suffix)};")
             if char in DOUBLES and form:
                 swashes.append(f"sub {form_name(glyph, form)}.repeat by {form_name(glyph, suffix)}.repeat;")
+    font.feature("swsh", [f"sub {glyph_name(c)}.init by {glyph_name(c)}.init.flourish;"
+                          for c in INITIALS])
     font.feature("ss01", ["featureNames { name \"Long word endings\"; };", *swashes])
     bars = [f"sub {form_name(glyph_name(char), form)} by {form_name(glyph_name(char), form)}.bar;"
             for char in BARS for form in FORMS]
@@ -416,9 +446,9 @@ def combine_ligature(font, word, names):
         advance += width
         carets.append(advance)
     if word.startswith("ff"):
-        shapes.append(stroke("0.99 M30 178 C185 221 500 171 644 228", taper=True))
+        shapes.append(stroke("0.99 M14 179 C182 217 431 170 571 241", taper=True))
     if word == "tt":
-        shapes.append(stroke("0.98 M-8 181 C185 230 397 161 593 226", taper=True))
+        shapes.append(stroke("0.98 M-31 190 C187 246 379 163 558 237", taper=True))
     return unary_union(shapes), advance, carets[:-1]
 
 
@@ -495,7 +525,7 @@ def build(destination):
     # The integer glyf bounds are authoritative for TrueType sidebearings.
     metrics = {name: (advance, getattr(font.glyphs[name], "xMin", lsb)) for name, (advance, lsb) in font.metrics.items()}
     fb.setupHorizontalMetrics(metrics)
-    fb.setupHorizontalHeader(ascent=1125, descent=-580, lineGap=32,
+    fb.setupHorizontalHeader(ascent=1125, descent=-710, lineGap=32,
                              caretSlopeRise=1000, caretSlopeRun=round(SLANT * 1000))
     fb.setupNameTable({
         "familyName": FAMILY, "styleName": "Regular", "uniqueFontIdentifier": f"hovr.type;{VERSION};HovrNovelette-Regular",
@@ -505,7 +535,7 @@ def build(destination):
         "licenseInfoURL": "https://openfontlicense.org/",
         "manufacturer": "hovr.type", "designer": "hovr.type", "description": "A connected manuscript hand for Mongolian Cyrillic and Latin.",
     })
-    fb.setupOS2(version=4, sTypoAscender=1125, sTypoDescender=-580, sTypoLineGap=32, usWinAscent=1180, usWinDescent=590,
+    fb.setupOS2(version=4, sTypoAscender=1125, sTypoDescender=-710, sTypoLineGap=32, usWinAscent=1180, usWinDescent=720,
                 sxHeight=240, sCapHeight=711, usWeightClass=400, fsSelection=0xC0)
     fb.setupPost(italicAngle=-degrees(atan(SLANT)), underlinePosition=-135, underlineThickness=38, keepGlyphNames=True)
     fb.setupHead(fontRevision=float(VERSION), created=3879792000, modified=3879792000)
@@ -517,6 +547,13 @@ def build(destination):
     fb.font.save(base.with_suffix(".ttf"))
     fb.font.flavor = "woff2"
     fb.font.save(base.with_suffix(".woff2"))
+    if destination == ROOT / "fonts":
+        archive = ROOT / f"Hovr-Novelette-{VERSION}-proof.zip"
+        with ZipFile(archive, "w") as package:
+            for file in (base.with_suffix(".ttf"), ROOT / "OFL.txt"):
+                entry = ZipInfo(file.name, (2026, 12, 15, 0, 0, 0))
+                entry.external_attr = 0o100644 << 16
+                package.writestr(entry, file.read_bytes(), compress_type=ZIP_DEFLATED)
     print(f"Hovr Novelette {VERSION} · {len(font.mapping)} characters · {len(font.glyphs)} glyphs · {destination}")
 
 

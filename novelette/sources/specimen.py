@@ -1,4 +1,4 @@
-"""Render the three-page Novelette specimen with the generated TrueType font and HarfBuzz."""
+"""Render the four-page Novelette specimen with the generated TrueType font and HarfBuzz."""
 
 from pathlib import Path
 
@@ -66,27 +66,43 @@ class Specimen:
 def cover():
     proof = Specimen("M A N U S C R I P T     H A N D",
                      "I      /      Mongolian Cyrillic    &    Latin")
-    proof.set("Novelette", 479, 358, x=159, feature_tags=("ss01",), language="en")
+    proof.set("Novelette", 496, 340, x=154, feature_tags=("swsh", "ss01"), language="en")
     proof.rule(640)
-    proof.set("Цонхны цаана", 855, 179, color="#842f29")
+    proof.set("Цонхны цаана", 849, 178, color="#842f29", feature_tags=("swsh",))
     proof.lines((
         "Шөнөжин цас оржээ. Өглөө цонхоо",
         "нээхэд гудамжинд ганц ч мөр байсангүй.",
         "Би чиний нэрийг бичээд, бэх хаттал",
         "цонхны дэргэд суулаа.",
-    ), 1024, 96, 124)
+    ), 1010, 87, 125)
     proof.rule(1470)
     proof.lines((
         "Snow had fallen all night. In the morning the street held",
         "no footprints. I wrote your name and sat by the window",
         "until the ink dried.",
-    ), 1569, 70, 73, language="en")
+    ), 1558, 62, 82, language="en")
+    return proof.image
+
+
+def mongolian():
+    proof = Specimen("M O N G O L I A N     C Y R I L L I C",
+                     "II      /      Swash capitals    &    long endings")
+    proof.set("Өглөө", 451, 276, x=161, feature_tags=("swsh", "ss01"))
+    proof.set("Үүрийн гэгээ", 752, 183, x=299, feature_tags=("swsh",), color="#842f29")
+    proof.rule(905)
+    proof.lines((
+        "Ээжийн минь бичсэн захидал",
+        "Нүүдлийн шувууд буцах цаг",
+        "Зуны шөнө, оддын чимээ",
+        "Хөх тэнгэрийн доор",
+    ), 1060, 112, 148)
+    proof.set("Монгол", 1682, 166, x=754, feature_tags=("swsh", "ss01"), color="#842f29")
     return proof.image
 
 
 def manuscript():
     proof = Specimen("I N     T H E     M A R G I N S",
-                     "II      /      Latin    ·    Long s    ·    Swash endings")
+                     "III      /      Latin    ·    Long s    ·    Swash endings")
     proof.label("WILLIAM SHAKESPEARE     /     SONNET XVIII, LINES 1–2", 257)
     proof.lines((
         "Shall I compare thee to a summer’s day?",
@@ -102,14 +118,14 @@ def manuscript():
         "wind makes a long ribbon of it. I think",
         "of the evening you taught me to write",
         "my name in a single stroke.",
-    ), 1002, 87, 99, language="en")
-    proof.set("Yours, Rose", 1701, 126, x=774, feature_tags=("ss01",), language="en")
+    ), 984, 73, 103, language="en")
+    proof.set("Yours, Rose", 1701, 117, x=817, feature_tags=("swsh", "ss01"), language="en")
     return proof.image
 
 
 def detail():
     proof = Specimen("C H A R A C T E R S",
-                     "III      /      Repertoire    &    connections")
+                     "IV      /      Repertoire    &    connections")
     proof.label("Mongolian Cyrillic", 221)
     for line, y in zip(("А Б В Г Д Е Ё Ж З И Й К Л М Н О Ө", "П Р С Т У Ү Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я",
                         "а б в г д е ё ж з и й к л м н о ө", "п р с т у ү ф х ц ч ш щ ъ ы ь э ю я"),
@@ -124,8 +140,8 @@ def detail():
     proof.label("Word joins and ligatures", 1152)
     proof.set("Өвлийн өглөө · үүрийн гэгээнд", 1260, 88)
     proof.set("An unfinished letter · tweed · coffee", 1360, 81, language="en")
-    proof.set("Үүрийн өмнө", 1505, 105, feature_tags=("ss01",), limit=755)
-    proof.label("ss01  long endings", 1495, x=1050)
+    proof.set("Үүрийн өмнө", 1494, 104, feature_tags=("swsh", "ss01"), limit=755)
+    proof.label("swsh    /    ss01", 1486, x=1134)
     proof.rule(1564)
     proof.set("0123456789   ₮ € $ ₽   №   ¼ ½ ¾", 1665, 77)
     proof.set("«‹›»  “…” —  † ‡ § ¶  © ® ™  +−×÷  →", 1743, 74)
@@ -137,13 +153,14 @@ def render():
         raise RuntimeError("Pillow needs libraqm to proof the OpenType joins.")
     output = ROOT / "proof"
     output.mkdir(exist_ok=True)
-    first, second, third = cover(), manuscript(), detail()
+    first, second, third, fourth = cover(), mongolian(), manuscript(), detail()
     first.save(output / "Novelette-specimen.webp", quality=91, method=6)
-    second.save(output / "Novelette-manuscript.webp", quality=93, method=6)
-    third.save(output / "Novelette-characters.webp", quality=91, method=6)
-    first.save(output / "Novelette-specimen.pdf", save_all=True, append_images=[second, third], quality=95, resolution=180,
+    second.save(output / "Novelette-mongolian.webp", quality=95, method=6)
+    third.save(output / "Novelette-manuscript.webp", quality=93, method=6)
+    fourth.save(output / "Novelette-characters.webp", quality=91, method=6)
+    first.save(output / "Novelette-specimen.pdf", save_all=True, append_images=[second, third, fourth], quality=95, resolution=180,
                title="Hovr Novelette — manuscript proof", author="hovr.type",
-               creationDate="D:20261214000000Z", modDate="D:20261214000000Z")
+               creationDate="D:20261215000000Z", modDate="D:20261215000000Z")
 
 
 if __name__ == "__main__":

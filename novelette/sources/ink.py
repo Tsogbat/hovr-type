@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 from shapely import transform as map_coordinates
 import numpy as np
 
-SLANT = 0.795
+SLANT = 1.005
 
 
 def mix(a, b, t):
@@ -59,7 +59,7 @@ def ink(points, pressure, taper, hairline):
         left, right = points[max(0, i - 1)], points[min(last, i + 1)]
         dx, dy = right[0] - left[0], right[1] - left[1]
         pull = max(0, (-dy + 0.19 * dx) / max(1, hypot(dx, dy)))
-        radius = 10.5 if hairline else 10.5 + 20.0 * pull ** 1.6
+        radius = 9.8 if hairline else 10.2 + 23.4 * pull ** 1.75
         if last < 5 and not hairline:
             radius = 16.5
         elif taper:
@@ -88,7 +88,7 @@ def pen_height(y, lift, height):
     drop = np.clip(-y / 290, 0, 1)
     rise = rise * rise * (3 - 2 * rise)
     drop = drop * drop * (3 - 2 * drop)
-    return y * (height + (1 - height) * rise + (1.26 - height) * drop) + lift
+    return y * (height + (1.13 - height) * rise + (1.50 - height) * drop) + lift
 
 
 def hand(shape, slant, lift, height):

@@ -67,7 +67,7 @@ def extended_letters():
         letters[char] = Letter(advance or original.advance, entry or original.entry, exit or original.exit,
                                unary_union([original.ink, *(stroke(path) for path in paths)]))
 
-    for chars in ("AА BВ CС EЕ HН IІ JЈ KК MМ OО PР TТ XХ aа cс eе iі jј oо").split():
+    for chars in ("AА BВ CС EЕ IІ JЈ KК OО PР XХ aа cс eе iі jј oо").split():
         latin, cyrillic = chars
         letters[cyrillic] = letters[latin]
 
@@ -163,6 +163,8 @@ MARKS = {int(code, 16): unary_union([stroke(path) for path in paths]) for code, 
 SYMBOLS = read_symbols()
 LETTERS = extended_letters()
 REPEATS = read_letters("repeats.txt")
+INITIALS = {char: stroke("0.77 " + path, taper=True) for char, path in rows("initials.txt")}
+INITIALS["A"] = INITIALS["А"]
 JOINED_J = stroke("M101 329 C116 400 149 319 112 124 C94 22 79 -222 0 -285 C-64 -336 -87 -241 -43 -169 C-6 -109 72 23 151 72")
 REPEATS["а"] = REPEATS["a"]
 REPEATS["о"] = REPEATS["o"]
