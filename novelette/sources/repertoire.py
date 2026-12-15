@@ -43,6 +43,20 @@ def read_letters(filename):
     }
 
 
+def swash_capitals(letters):
+    # Replace a pen stroke at its source, retaining the other strokes and
+    # both the regular advance and the join to the following letter.
+    paths = {char: strokes for char, _, _, _, *strokes in rows("letters.txt")}
+    paths["А"] = paths["A"]
+    capitals = {}
+    for char, index, path in rows("initials.txt"):
+        strokes = paths[char].copy()
+        strokes[int(index)] = path
+        capitals[char] = replace(letters[char], ink=unary_union([stroke(s) for s in strokes]))
+    capitals["A"] = capitals["А"]
+    return capitals
+
+
 def point_transform(p, sx, sy, x, y):
     if p is None:
         return None
@@ -163,8 +177,7 @@ MARKS = {int(code, 16): unary_union([stroke(path) for path in paths]) for code, 
 SYMBOLS = read_symbols()
 LETTERS = extended_letters()
 REPEATS = read_letters("repeats.txt")
-INITIALS = {char: stroke("0.77 " + path, taper=True) for char, path in rows("initials.txt")}
-INITIALS["A"] = INITIALS["А"]
+INITIALS = swash_capitals(LETTERS)
 JOINED_J = stroke("M101 329 C116 400 149 319 112 124 C94 22 79 -222 0 -285 C-64 -336 -87 -241 -43 -169 C-6 -109 72 23 151 72")
 REPEATS["а"] = REPEATS["a"]
 REPEATS["о"] = REPEATS["o"]

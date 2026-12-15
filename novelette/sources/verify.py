@@ -101,6 +101,12 @@ def verify_pairs(alphabet, glyphs):
         check_join(*result, word, [HIGH if inbound == "finahigh" else LOW])
         count += 1
 
+    # Check the actual alternates against every possible following letter.
+    swash_words = [c + end for c in INITIALS if c in alphabet.upper() for end in alphabet]
+    for word, result in zip(swash_words, shape(swash_words, "swsh=1,liga=0"), strict=True):
+        assert result[0]["g"].endswith(".flourish"), word
+        check_join(*result, word, [HIGH if high_exit(plain[word[0]]) else LOW])
+
     # Exercise the same strokes inside words with both high and low incoming
     # strokes. Leave standard ligatures enabled for this pass.
     starters = "ао" if alphabet == MN else "ao"
@@ -114,10 +120,26 @@ def verify_pairs(alphabet, glyphs):
             if key not in seen:
                 check_join(left, right, word, (LOW, HIGH))
                 seen.add(key)
-    return count, len(seen)
+    return count, len(seen), len(swash_words)
 
 
 def verify_initials(glyphs):
+    # A Y or J should change its lower return only. The two arms of the
+    # Mongolian capitals must also remain undisturbed in both positions.
+    def ink(glyph):
+        pen = ProofPen(glyphs)
+        glyphs[glyph["g"]].draw(pen)
+        return pen.shape
+
+    for word in ("Y", "J", "У", "Ү", "Yours", "Journey", "Улаан", "Үүрийн"):
+        plain = shape([word])[0][0]
+        ornate = shape([word], "swsh=1")[0][0]
+        assert plain["ax"] == ornate["ax"], word
+        before, after = ink(plain), ink(ornate)
+        assert after.bounds[1] < before.bounds[1] - 60, word
+        upper = box(-1500, 350, 2500, 1200)
+        assert after.difference(before.buffer(2)).intersection(upper).area < 1, word
+
     words = [c + ("ан" if c in MONGOLIAN else "an") for c in INITIALS]
     normal = shape(words)
     ornate = shape(words, "swsh=1,ss01=1")
@@ -126,9 +148,8 @@ def verify_initials(glyphs):
         assert first == plain[0]["g"] + ".flourish", word
         assert swash[0]["ax"] == plain[0]["ax"], word
         assert swash[-1]["g"].endswith(".swshlow"), word
-        pen = ProofPen(glyphs)
-        glyphs[first].draw(pen)
-        pieces = getattr(pen.shape, "geoms", [pen.shape])
+        drawing = ink(swash[0])
+        pieces = getattr(drawing, "geoms", [drawing])
         assert sum(piece.area > 55 for piece in pieces) == 1, (word, "detached flourish")
 
 
@@ -151,7 +172,7 @@ def verify():
     assert required <= set(cmap), required - set(cmap)
     glyphs = desktop.getGlyphSet()
     verify_initials(glyphs)
-    pairs, contexts = map(sum, zip(verify_pairs(MN, glyphs), verify_pairs(LATIN, glyphs)))
+    pairs, contexts, swash_pairs = map(sum, zip(verify_pairs(MN, glyphs), verify_pairs(LATIN, glyphs)))
     prose, ligature_latin, ligature_mn, zwnj, zwj, ligature_mark = shape([
         "Өглөөний үүл", "office offline letter still", "ст пр лл тт", "a\u200cb", "a\u200db", "fi\u030f",
     ])
@@ -177,7 +198,7 @@ def verify():
     assert names(shape(["тт"], "ss02=1")[0])[0].endswith(".bar")
     assert names(shape(["1/2 2/3 1/10"], "frac=1")[0]) == ["onehalf", "space", "twothirds", "space", "uni2152"]
     assert names(shape(["office"], "calt=0,liga=0")[0]) == list("office")
-    print(f"{len(cmap)} mapped characters. {pairs} pairs, {contexts} contextual joins and {len(INITIALS)} swash capitals checked. "
+    print(f"{len(cmap)} mapped characters. {pairs} pairs, {contexts} contextual joins and {swash_pairs} swash pairs on {len(INITIALS)} capitals checked. "
           "Desktop and web OpenType tables match.")
 
 

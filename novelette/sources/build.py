@@ -16,7 +16,7 @@ from repertoire import (FRACTIONS, INITIALS, JOINED_J, LETTERS, MARKS, REPEATS, 
                         accent_recipes, shifted)
 
 FAMILY = "Hovr Novelette"
-VERSION = "0.940"
+VERSION = "0.950"
 ROOT = Path(__file__).resolve().parents[1]
 LOW, HIGH = 41, 162
 OVERHANG = 145
@@ -67,32 +67,25 @@ def outlet(anchor, advance, form, char, capital, high):
         # The end of the body is the join itself. The next letter draws the
         # complete hairline from that point to its bowl, arch or ascender.
         return None, x + OVERHANG
+    if capital:
+        return None, advance
     if form.startswith("swsh"):
-        # Return under compact bowls, lift clear of descenders and keep
-        # high exits aloft. Each curve begins in the direction of the pen.
+        # End a descender on its own return. Long underlines need a low
+        # exit and a free lower margin.
         lead = f"M{x - 4} {y} C{x + dx * 3} {y + dy * 3}"
-        if high:
-            tail = f"{lead} {x + 187} {y - 73} {x + 283} {y + 68}"
-        elif char in "gjpqyzfдзуфрүцщ":
-            tail = f"{lead} {x + 170} {y + 151} {x + 281} {y + 110}"
-        elif char in "eеcсэ":
+        if high or char in "gjpqyzfдзуфрүцщ":
+            tail = f"{lead} {x + 153} {y - 9} {x + 223} {y + 52}"
+            return stroke(tail, taper=True, hairline=True), x + 229
+        elif char in "eе" and form != "swsh":
             tail = (f"{lead} {x + 370} 133 {x + 271} -47 "
                     f"C{x + 147} -272 {x - 747} 28 {x - 1090} -295")
         elif char in "аaинuшnmпт":
-            tail = (f"{lead} {x + 236} 218 {x + 258} 134 "
-                    f"C{x + 286} 25 {x - 38} -149 {x - 377} -126 "
-                    f"C{x - 528} -116 {x - 464} -37 {x - 339} -71")
+            tail = f"{lead} {x + 192} {y - 65} {x + 337} {y + 102}"
         elif char in "лкж":
-            tail = (f"{lead} {x + 304} 72 {x + 237} -73 "
-                    f"C{x + 173} -211 {x - 155} -98 {x - 327} -164")
-        elif char in "bhlвьъы":
-            tail = (f"{lead} {x + 235} -97 {x + 128} -156 "
-                    f"C{x + 70} -188 {x - 44} -156 {x - 117} -113")
+            tail = f"{lead} {x + 137} {y - 91} {x + 317} {y + 76}"
         else:
             tail = f"{lead} {x + 169} {y - 53} {x + 315} {y + 89}"
         return stroke("0.89 " + tail, taper=True), max(advance, x + 310)
-    if capital:
-        return None, advance
     if high:
         path = f"M{x - 4} {y} C{x + 22} {y + 6} {advance + 42} {y - 20} {advance + 109} {y + 43}"
     elif char in "eganлпрмнедаг":
@@ -131,6 +124,10 @@ def body_width(char):
     return 0.85 if char.isupper() else 0.80
 
 
+def descent_scale(char, form):
+    return 1.63 if form.startswith("swsh") and char in "ygjудз" else 1.50
+
+
 def layout_ink(letter, form, char):
     # Narrow only the body. The length of the joining hairline is independent.
     scale = body_width(char)
@@ -149,7 +146,8 @@ def layout_ink(letter, form, char):
             if char != "ȷ":
                 ink = ink.union(stroke("1.31 M129 491 L141 478"))
             ink = transform(ink, scale_x=scale)
-        body = hand(ink, slant, lift, height)
+        # Draw out the lower loop without lengthening the baseline exit.
+        body = hand(ink, slant, lift, height, descent_scale(char, form))
         entry, end = place(letter.entry), place(letter.exit)
         level = {"medhigh": HIGH, "finahigh": HIGH, "swshhigh": HIGH,
                  "med": LOW, "fina": LOW, "swshlow": LOW}.get(form)
@@ -221,7 +219,7 @@ def base_anchors(char, letter, form):
     x = round((x_min + x_max) / 2)
     if letter.entry:
         slant, lift, height = movement(char, form, letter)
-        y_min = pen_height(y_min, lift, height)
+        y_min = pen_height(y_min, lift, height, descent_scale(char, form))
         y_max = pen_height(y_max, lift, height)
         x += slant * (y_max - 116)
     elif form == "init" and letter.exit:
@@ -251,26 +249,22 @@ def draw_letters(font):
         name = glyph_name(char)
         font.mapping[ord(char)] = name
         for form in available_forms(letter):
-            shape, advance = layout_ink(letter, form, char)
+            design = INITIALS.get(char, letter) if form == "swsh" else letter
+            shape, advance = layout_ink(design, form, char)
             glyph = form_name(name, form)
             font.outline(glyph, shape, advance)
             font.layouts[glyph] = shape, advance
-            font.anchors[glyph] = base_anchors(char, letter, form)
+            font.anchors[glyph] = base_anchors(char, design, form)
             if char in BARS:
                 bar = stroke("0.89 M62 343 C171 376 316 337 424 365")
                 font.outline(f"{glyph}.bar", shape.union(bar), advance)
                 font.anchors[f"{glyph}.bar"] = ((245, 390), font.anchors[glyph][1])
 
-    # Apply flourishes after narrowing the capital so the pen reaches out
-    # over the following letters. Keep its existing exit stroke and advance.
-    for char, flourish in INITIALS.items():
-        base = form_name(glyph_name(char), "init")
-        shape, advance = font.layouts[base]
-        dy = (HIGH if high_exit(LETTERS[char]) else LOW) - LETTERS[char].exit[1]
-        ink = shape.union(transform(flourish, dy=dy))
-        font.outline(base + ".flourish", ink, advance)
-        top, bottom = font.anchors[base]
-        font.anchors[base + ".flourish"] = (top[0], round(ink.bounds[3])), bottom
+    for char, letter in INITIALS.items():
+        shape, advance = layout_ink(letter, "init", char)
+        glyph = form_name(glyph_name(char), "init.flourish")
+        font.outline(glyph, shape, advance)
+        font.anchors[glyph] = base_anchors(char, letter, "init")
 
     for char, letter in REPEATS.items():
         name = glyph_name(char)
@@ -417,8 +411,12 @@ def letter_features(font, letters):
             swashes.append(f"sub {form_name(glyph, form)} by {form_name(glyph, suffix)};")
             if char in DOUBLES and form:
                 swashes.append(f"sub {form_name(glyph, form)}.repeat by {form_name(glyph, suffix)}.repeat;")
-    font.feature("swsh", [f"sub {glyph_name(c)}.init by {glyph_name(c)}.init.flourish;"
-                          for c in INITIALS])
+    font.feature("swsh", [
+        rule for c in INITIALS for rule in (
+            f"sub {glyph_name(c)}.init by {glyph_name(c)}.init.flourish;",
+            f"sub {glyph_name(c)} by {glyph_name(c)}.swsh;",
+        )
+    ])
     font.feature("ss01", ["featureNames { name \"Long word endings\"; };", *swashes])
     bars = [f"sub {form_name(glyph_name(char), form)} by {form_name(glyph_name(char), form)}.bar;"
             for char in BARS for form in FORMS]

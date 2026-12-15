@@ -81,21 +81,21 @@ def transform(shape, scale_x=1, scale_y=1, dx=0, dy=0):
     return affine_transform(shape, (scale_x, 0, 0, scale_y, dx, dy))
 
 
-def pen_height(y, lift, height):
+def pen_height(y, lift, height, descent=1.50):
     # Separate the small writing zone from the long pen strokes on either
     # side. Smooth the transitions so the loops keep their continuous curves.
     rise = np.clip((y - 350) / 365, 0, 1)
     drop = np.clip(-y / 290, 0, 1)
     rise = rise * rise * (3 - 2 * rise)
     drop = drop * drop * (3 - 2 * drop)
-    return y * (height + (1.13 - height) * rise + (1.50 - height) * drop) + lift
+    return y * (height + (1.13 - height) * rise + (descent - height) * drop) + lift
 
 
-def hand(shape, slant, lift, height):
+def hand(shape, slant, lift, height, descent=1.50):
     """Keep the bowl compact and let the upper loop open out above it."""
     def project(xy):
         x, y = xy[:, 0], xy[:, 1]
-        y = pen_height(y, lift, height)
+        y = pen_height(y, lift, height, descent)
         return np.column_stack((x + slant * (y - 116), y))
     return map_coordinates(shape, project)
 

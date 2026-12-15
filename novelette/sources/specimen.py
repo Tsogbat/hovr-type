@@ -66,7 +66,7 @@ class Specimen:
 def cover():
     proof = Specimen("M A N U S C R I P T     H A N D",
                      "I      /      Mongolian Cyrillic    &    Latin")
-    proof.set("Novelette", 496, 340, x=154, feature_tags=("swsh", "ss01"), language="en")
+    proof.set("Novelette", 460, 340, x=207, feature_tags=("swsh", "ss01"), language="en")
     proof.rule(640)
     proof.set("Цонхны цаана", 849, 178, color="#842f29", feature_tags=("swsh",))
     proof.lines((
@@ -119,7 +119,7 @@ def manuscript():
         "of the evening you taught me to write",
         "my name in a single stroke.",
     ), 984, 73, 103, language="en")
-    proof.set("Yours, Rose", 1701, 117, x=817, feature_tags=("swsh", "ss01"), language="en")
+    proof.set("Yours, Rose", 1693, 117, x=817, feature_tags=("swsh", "ss01"), language="en")
     return proof.image
 
 
@@ -148,11 +148,30 @@ def detail():
     return proof.image
 
 
+def pen_strokes():
+    image = Image.new("RGB", (1580, 1620), PAPER)
+    page = ImageDraw.Draw(image)
+    for line, x, baseline, size in (
+        ("Өглөө", 151, 343, 292),
+        ("Өвөл", 991, 343, 228),
+        ("Yours, Rose", 286, 765, 252),
+        ("Journey", 232, 1159, 177),
+        ("Улаан", 1022, 1159, 177),
+        ("Үүрийн гэгээ", 244, 1454, 208),
+    ):
+        page.text((x, baseline), line, font=typography(size), features=[] if line == "Өвөл" else ["swsh", "ss01"],
+                  anchor="ls", fill=INK)
+    for y in (460, 957):
+        page.line((94, y, 1486, y), fill=GOLD, width=2)
+    return image
+
+
 def render():
     if not features.check_feature("raqm"):
         raise RuntimeError("Pillow needs libraqm to proof the OpenType joins.")
     output = ROOT / "proof"
     output.mkdir(exist_ok=True)
+    pen_strokes().save(output / "Novelette-strokes.png")
     first, second, third, fourth = cover(), mongolian(), manuscript(), detail()
     first.save(output / "Novelette-specimen.webp", quality=91, method=6)
     second.save(output / "Novelette-mongolian.webp", quality=95, method=6)
